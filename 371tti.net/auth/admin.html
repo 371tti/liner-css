@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Administration · Auth design preview</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
+    <link rel="stylesheet" href="../../css/optimized/style.css">
+    <link rel="stylesheet" href="../../css/optimized/layout.css">
+    <link rel="stylesheet" href="../../css/optimized/ui.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-dashboard">
+    <div class="ui-app-shell auth-app-shell">
+      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+        <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
+        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        </div>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html" aria-current="page">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html">Audit log</a>
+        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
+      </aside>
+      <main class="ui-app-main auth-app-main">
+        <header class="ui-topbar auth-app-topbar">
+          <div>
+            <p class="auth-eyebrow">Account center
+            </p>
+            <h1>Administration
+            </h1>
+          </div>
+          <div class="auth-dashboard-user"><strong>alex</strong>
+            <button type="button">Sign out
+            </button>
+          </div>
+        </header>
+        <section class="ui-content-stack--wide auth-app-content">
+          <p class="auth-page-intro">Manage who can sign in, access levels, and invitations.
+          </p>
+          <section class="ui-state--warning" role="status">
+            <h2>Initial administrator password changed
+            </h2>
+            <p>General user access is enabled. New users can redeem invitations.
+            </p>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">ACCESS POLICY
+            </p>
+            <h2>General user sign-in
+            </h2>
+            <p>Enabled. General user accounts can sign in and redeem invitations.
+            </p>
+            <button type="button">Disable general user login
+            </button>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">ACCOUNTS
+            </p>
+            <h2>Users
+            </h2>
+            <div class="auth-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User
+                    </th>
+                    <th>Status
+                    </th>
+                    <th>Role
+                    </th>
+                    <th>Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>alex
+                    </td>
+                    <td>Active
+                    </td>
+                    <td>Administrator
+                    </td>
+                    <td>
+                      <button type="button">Suspend account
+                      </button>
+                      <button type="button">Set user
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>design-team
+                    </td>
+                    <td>Active
+                    </td>
+                    <td>User
+                    </td>
+                    <td>
+                      <button type="button">Suspend account
+                      </button>
+                      <button type="button">Set admin
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>sam
+                    </td>
+                    <td>Suspended
+                    </td>
+                    <td>User
+                    </td>
+                    <td>
+                      <button type="button">Enable account
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">INVITATIONS
+            </p>
+            <h2>Invite a user
+            </h2>
+            <p>Invitations are valid for 24 hours and can be used once.
+            </p>
+            <button type="button">Create invitation
+            </button>
+            <div class="auth-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID
+                    </th>
+                    <th>Status
+                    </th>
+                    <th>Expires
+                    </th>
+                    <th>Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>invite-01J8…
+                    </td>
+                    <td>Available
+                    </td>
+                    <td>22 Oct 2026, 10:00 JST
+                    </td>
+                    <td>
+                      <button type="button">Revoke
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>invite-01J7…
+                    </td>
+                    <td>Used
+                    </td>
+                    <td>20 Oct 2026, 15:30 JST
+                    </td>
+                    <td>—
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
+        </footer>
+      </main>
+      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
+      </nav>
+    </div>
+  </body>
+</html>

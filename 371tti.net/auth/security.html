@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Security settings · Auth design preview</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
+    <link rel="stylesheet" href="../../css/optimized/style.css">
+    <link rel="stylesheet" href="../../css/optimized/layout.css">
+    <link rel="stylesheet" href="../../css/optimized/ui.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-dashboard">
+    <div class="ui-app-shell auth-app-shell">
+      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+        <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
+        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        </div>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html" aria-current="page">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html">Audit log</a>
+        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
+      </aside>
+      <main class="ui-app-main auth-app-main">
+        <header class="ui-topbar auth-app-topbar">
+          <div>
+            <p class="auth-eyebrow">Account center
+            </p>
+            <h1>Security settings
+            </h1>
+          </div>
+          <div class="auth-dashboard-user"><strong>alex</strong>
+            <button type="button">Sign out
+            </button>
+          </div>
+        </header>
+        <section class="ui-content-stack--wide auth-app-content">
+          <p class="auth-page-intro">Choose how you sign in and keep access to your account.
+          </p>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">PASSWORD
+            </p>
+            <h2>Change password
+            </h2>
+            <p role="status">For this preview, password changes are disabled.
+            </p>
+            <form>
+              <label>Current password
+                <input type="password" autocomplete="current-password" placeholder="Current password">
+              </label>
+              <label>New password
+                <input type="password" autocomplete="new-password" placeholder="15 characters or more">
+              </label>
+              <p>Use a long, unique password. Common and predictable choices are rejected.
+              </p>
+              <button type="button">Change password and sign out everywhere
+              </button>
+            </form>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">PASSWORDLESS SIGN-IN
+            </p>
+            <h2>Passkeys
+            </h2>
+            <p>2 passkeys registered. Add another to sign in with a device.
+            </p>
+            <ul>
+              <li>MacBook Pro · Added 12 Sep 2026
+                <button type="button">Remove
+                </button>
+              </li>
+              <li>Pixel phone · Added 3 Aug 2026
+                <button type="button">Remove
+                </button>
+              </li>
+            </ul>
+            <button type="button">Register a passkey
+            </button>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">TWO-STEP VERIFICATION
+            </p>
+            <h2>Authenticator app
+            </h2>
+            <p>Authenticator app: enabled
+            </p>
+            <form>
+              <label>Current authenticator code
+                <input inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+              </label>
+              <button type="button">Remove authenticator
+              </button>
+            </form>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">ACCOUNT RECOVERY
+            </p>
+            <h2>Recovery keys
+            </h2>
+            <p>7 unused recovery keys remain. Generating a new set replaces every existing key.
+            </p>
+            <button type="button">Generate 10 new recovery keys
+            </button>
+          </section>
+          <section class="ui-panel auth-settings-panel">
+            <p class="auth-eyebrow">CONNECTED ACCOUNTS
+            </p>
+            <h2>External sign-in
+            </h2>
+            <p>GitHub account: linked.
+            </p>
+            <button type="button">Unlink GitHub account
+            </button>
+            <p>Review <a href="sessions.html">sessions and devices</a>.
+            </p>
+          </section>
+        </section>
+        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
+        </footer>
+      </main>
+      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
+      </nav>
+    </div>
+  </body>
+</html>

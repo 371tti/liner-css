@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Saved accounts · Auth design preview</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
+    <link rel="stylesheet" href="../../css/optimized/style.css">
+    <link rel="stylesheet" href="../../css/optimized/layout.css">
+    <link rel="stylesheet" href="../../css/optimized/ui.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-dashboard">
+    <div class="ui-app-shell auth-app-shell">
+      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+        <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
+        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        </div>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html" aria-current="page">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html">Audit log</a>
+        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
+      </aside>
+      <main class="ui-app-main auth-app-main">
+        <header class="ui-topbar auth-app-topbar">
+          <div>
+            <p class="auth-eyebrow">Account center
+            </p>
+            <h1>Saved accounts
+            </h1>
+          </div>
+          <div class="auth-dashboard-user"><strong>alex</strong>
+            <button type="button">Sign out
+            </button>
+          </div>
+        </header>
+        <section class="ui-content-stack--wide auth-app-content">
+          <p class="auth-page-intro">This browser can keep up to five signed-in accounts. Switching changes the active account in every tab.
+          </p>
+          <section class="ui-panel auth-account-legend">
+            <h2>Active and Primary
+            </h2>
+            <p><strong>Active</strong> is the account requests use right now. <strong>Primary</strong> is your preferred account label; it does not sign you in or switch accounts automatically.
+            </p>
+          </section>
+          <section class="auth-account-list" aria-label="Saved accounts">
+            <article class="ui-panel auth-account-card auth-account-card--active">
+              <div>
+                <p class="auth-account-name">alex
+                </p>
+                <div class="auth-account-badges"><span class="auth-current-session">Active account</span><span class="auth-account-badge auth-account-badge--primary">Primary</span>
+                </div>
+              </div>
+              <div class="auth-account-current">Current account
+              </div>
+            </article>
+            <article class="ui-panel auth-account-card">
+              <div>
+                <p class="auth-account-name">design-team
+                </p>
+                <div class="auth-account-badges"><span class="auth-account-badge">Saved account</span>
+                </div>
+              </div>
+              <div class="auth-account-actions auth-account-actions--row">
+                <button type="button">Switch to this account
+                </button>
+                <button type="button">Make primary
+                </button>
+                <button type="button">Sign out this saved account
+                </button>
+              </div>
+            </article>
+          </section>
+          <section class="ui-panel auth-account-add">
+            <div>
+              <p class="auth-eyebrow">BROWSER ACCOUNTS
+              </p>
+              <h2>2 of 5 saved
+              </h2>
+              <p>Add another account without replacing the accounts already saved here.
+              </p>
+            </div><a class="ui-button" href="login.html">Add another account</a>
+          </section>
+          <section class="ui-panel auth-danger-panel auth-browser-signout">
+            <h2>Sign out all accounts in this browser
+            </h2>
+            <p>This signs out every saved account on this browser only. It does not end sessions on other devices.
+            </p>
+            <button type="button">Sign out all browser accounts
+            </button>
+          </section>
+        </section>
+        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
+        </footer>
+      </main>
+      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
+      </nav>
+    </div>
+  </body>
+</html>
