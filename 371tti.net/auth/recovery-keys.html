@@ -12,26 +12,31 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Recovery keys
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <h1 class="ui-display-title">Recovery keys
         </h1>
-        <p>Store these keys somewhere safe. They are shown only once. Each key works one time and signing in with one revokes every active session.
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <p class="ui-description">Save these keys somewhere secure.
         </p>
-        <ol>
-          <li><code>7M3K-••••-••••-P9Q2</code>
+        <div class="ui-alert ui-state--warning auth-recovery-warning" role="status">
+          <span class="ui-alert-mark" aria-hidden="true"></span>
+          <div><strong>These keys are shown only once.</strong><p>Each key works once. Using one signs out every active session.</p></div>
+        </div>
+        <ol class="auth-recovery-key-list" aria-label="One-time recovery keys">
+          <li class="ui-panel ui-panel--spacious"><code>7M3K-••••-••••-P9Q2</code>
           </li>
-          <li><code>4T8B-••••-••••-C1N6</code>
+          <li class="ui-panel ui-panel--spacious"><code>4T8B-••••-••••-C1N6</code>
           </li>
-          <li><code>2D5R-••••-••••-W7F3</code>
+          <li class="ui-panel ui-panel--spacious"><code>2D5R-••••-••••-W7F3</code>
           </li>
-          <li><code>9H1A-••••-••••-L6X8</code>
+          <li class="ui-panel ui-panel--spacious"><code>9H1A-••••-••••-L6X8</code>
           </li>
         </ol>
         <p><a href="security.html">Return to security settings</a>
         </p>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
         <rect x="60" y="60" width="120" height="120"/>
         <rect x="332" y="60" width="120" height="120"/>
         <rect x="60" y="196" width="120" height="120"/>
@@ -45,6 +50,7 @@
         </p>
         <h2>One account for your services
         </h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
         <p>Sign in to continue securely to the service you requested.
         </p>
       </aside>

@@ -12,27 +12,41 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Set up authenticator app
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <h1 class="ui-display-title">Set up authenticator app
         </h1>
-        <p>Add this account manually to your authenticator app. The secret is shown only once.
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <p class="ui-description">Add the account to your authenticator app, then verify it.
         </p>
-        <p><strong>Secret:</strong> <code>JBSW Y3DP EHPK 3PXP</code>
-        </p>
-        <p><a href="#">Open authenticator app</a>
-        </p>
-        <form>
-          <label>Six-digit code
-            <input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000">
-          </label>
-          <button type="button">Verify and enable
-          </button>
-        </form>
-        <p><a href="security.html">Cancel</a>
+        <section class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-enrollment-panel" aria-label="Authenticator setup steps">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <h2 class="ui-heading-title">1. Add this account</h2>
+            <p class="ui-helper-label">Enter this one-time secret in your authenticator app.</p>
+            <div class="ui-alert ui-state--warning" role="note">
+              <span class="ui-alert-mark" aria-hidden="true"></span>
+              <div><strong>Save this secret now.</strong><p>It is shown only once. Store it securely before leaving this page.</p></div>
+            </div>
+            <p class="auth-secret-value"><code>JBSW Y3DP EHPK 3PXP</code></p>
+          </div>
+          <div class="ui-divided-section">
+            <div class="layout-stack gap-half min-w-0 m-0">
+              <h2 class="ui-heading-title">2. Verify setup</h2>
+              <p class="ui-helper-label">Enter a code from the app to finish setup.</p>
+            </div>
+            <form class="auth-public-form layout-stack min-w-0">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <label for="enrollment-code">Six-digit code</label>
+                <input id="enrollment-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000">
+              </div>
+              <button class="ui-button-primary ui-button--large" type="button">Verify and enable</button>
+            </form>
+          </div>
+        </section>
+        <p class="auth-flow-link"><a href="security.html">Cancel setup</a>
         </p>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
         <rect x="60" y="60" width="120" height="120"/>
         <rect x="332" y="60" width="120" height="120"/>
         <rect x="60" y="196" width="120" height="120"/>
@@ -46,6 +60,7 @@
         </p>
         <h2>One account for your services
         </h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
         <p>Sign in to continue securely to the service you requested.
         </p>
       </aside>

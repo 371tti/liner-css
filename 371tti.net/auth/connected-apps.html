@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connected apps · Auth design preview</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
+    <link rel="stylesheet" href="../../css/optimized/style.css">
+    <link rel="stylesheet" href="../../css/optimized/layout.css">
+    <link rel="stylesheet" href="../../css/optimized/ui.css">
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body class="auth-dashboard">
+    <div class="ui-app-shell auth-app-shell auth-app-shell--mobile-panels">
+      <aside id="auth-sidebar" tabindex="-1" class="ui-sidebar auth-app-sidebar">
+        <a class="ui-brand" href="index.html#auth-main">
+          <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt="">
+          <span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span>
+        </a>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation">
+          <span class="ui-nav-caption">Account</span>
+          <a class="ui-nav-link" href="dashboard.html#auth-main">Overview</a>
+          <a class="ui-nav-link" href="accounts.html#auth-main">Accounts</a><a class="ui-nav-link" href="profile.html#auth-main">Profile</a>
+          <a class="ui-nav-link" href="connected-apps.html#auth-main" aria-current="page">Connected apps</a>
+          <a class="ui-nav-link" href="security.html#auth-main">Security</a>
+          <a class="ui-nav-link" href="sessions.html#auth-main">Sessions</a>
+          <span class="ui-nav-caption">Administration</span>
+          <a class="ui-nav-link" href="admin.html#auth-main">Access &amp; invitations</a>
+          <a class="ui-nav-link" href="users.html#auth-main">Users</a>
+          <a class="ui-nav-link" href="admin-apps.html#auth-main">Applications</a>
+          <a class="ui-nav-link" href="audit.html#auth-main">Audit log</a>
+        </nav>
+        <div class="auth-dashboard-user">
+          <span class="auth-dashboard-user-identity ui-inline-group"><span class="ui-avatar ui-avatar--small ui-avatar-blue" aria-hidden="true">A</span><strong>alex</strong></span>
+          <button class="ui-button-secondary" type="button">Sign out</button>
+        </div>
+      </aside>
+      <main id="auth-main" tabindex="-1" class="ui-app-main auth-app-main min-w-0">
+        <header class="ui-topbar auth-app-topbar">
+          <a class="ui-icon-button auth-mobile-back-link" href="#auth-sidebar" aria-label="Back to account navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg>
+          </a>
+          <div>
+            <p class="ui-eyebrow">Account center</p>
+            <h1>Connected apps</h1>
+          </div>
+        </header>
+        <section class="ui-content-stack--wide auth-app-content">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <p class="ui-description">Review apps that can use your account and remove access you no longer need. This only affects your account; sign out of an app separately to end its existing session.</p>
+            <p class="auth-app-image-privacy"><strong>Application icon privacy:</strong> Icons are loaded from application websites. Those websites may receive your IP address and the time an icon is viewed.</p>
+          </div>
+
+          <section class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0" aria-labelledby="connected-apps-heading">
+            <div class="auth-admin-section-heading ui-heading-row min-w-0">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <p class="ui-eyebrow">ACCOUNT ACCESS</p>
+                <h2 class="ui-heading-title" id="connected-apps-heading">Apps with access to your account</h2>
+                <p>2 applications can access your account.</p>
+              </div>
+            </div>
+            <div class="auth-admin-search">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <label for="connected-app-search">Search by application name or client ID</label>
+                <input id="connected-app-search" type="search" placeholder="Search applications" readonly>
+              </div>
+              <div class="ui-inline-group">
+                <button class="ui-button-primary" type="button">Search</button>
+              </div>
+            </div>
+            <div class="layout-stack gap-half min-w-0 m-0">
+              <article class="ui-panel ui-panel--spacious auth-app-card layout-stack gap-1 min-w-0 m-0">
+                <div class="auth-app-card-heading">
+                  <span class="auth-app-icon auth-app-icon--fallback" aria-hidden="true">S</span>
+                  <div class="auth-app-card-title">
+                    <h3>Status dashboard</h3>
+                    <p>Service health and uptime for the team.</p>
+                  </div>
+                  <span class="ui-badge ui-state--success">Active</span>
+                </div>
+                <dl class="grid-2 mobile-grid-1 auth-app-meta">
+                  <div>
+                    <dt>Permission granted</dt>
+                    <dd><time datetime="2026-10-24T08:32:00+09:00">24 Oct 2026, 08:32 JST</time></dd>
+                  </div>
+                  <div>
+                    <dt>Granted scopes</dt>
+                    <dd class="ui-inline-group"><span class="ui-badge ui-state--neutral">openid</span><span class="ui-badge ui-state--neutral">profile</span></dd>
+                  </div>
+                </dl>
+                <details class="auth-app-details">
+                  <summary>Application information</summary>
+                  <dl class="grid-2 mobile-grid-1 auth-app-meta">
+                    <div><dt>Client ID</dt><dd><code>client_example_status_01</code></dd></div>
+                    <div><dt>Client authentication</dt><dd>Confidential client</dd></div>
+                    <div><dt>Redirect URI</dt><dd><code>https://status.example.net/oidc/callback</code></dd></div>
+                  </dl>
+                </details>
+                <div class="ui-inline-group auth-app-actions">
+                  <button class="ui-button-danger" type="button">Remove access for my account</button>
+                </div>
+              </article>
+              <article class="ui-panel ui-panel--spacious auth-app-card layout-stack gap-1 min-w-0 m-0">
+                <div class="auth-app-card-heading">
+                  <span class="auth-app-icon auth-app-icon--fallback" aria-hidden="true">W</span>
+                  <div class="auth-app-card-title">
+                    <h3>Wiki</h3>
+                    <p>Internal project notes and documentation.</p>
+                  </div>
+                  <span class="ui-badge ui-state--warning">Disabled by administrator</span>
+                </div>
+                <dl class="grid-2 mobile-grid-1 auth-app-meta">
+                  <div>
+                    <dt>Permission granted</dt>
+                    <dd><time datetime="2026-10-19T16:05:00+09:00">19 Oct 2026, 16:05 JST</time></dd>
+                  </div>
+                  <div>
+                    <dt>Granted scopes</dt>
+                    <dd class="ui-inline-group"><span class="ui-badge ui-state--neutral">openid</span></dd>
+                  </div>
+                </dl>
+                <details class="auth-app-details">
+                  <summary>Application information</summary>
+                  <dl class="grid-2 mobile-grid-1 auth-app-meta">
+                    <div><dt>Client ID</dt><dd><code>client_example_wiki_02</code></dd></div>
+                    <div><dt>Client authentication</dt><dd>Public client · PKCE</dd></div>
+                    <div><dt>Redirect URI</dt><dd><code>https://wiki.example.net/login/callback</code></dd></div>
+                  </dl>
+                </details>
+                <div class="ui-inline-group auth-app-actions">
+                  <button class="ui-button-danger" type="button">Remove access for my account</button>
+                </div>
+              </article>
+            </div>
+            <p class="auth-app-warning"><strong>Removing access:</strong> Future authorization and UserInfo requests will be blocked. Existing access tokens may remain valid for up to five minutes.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

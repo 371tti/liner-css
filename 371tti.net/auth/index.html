@@ -12,73 +12,77 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <p class="auth-eyebrow">DESIGN SANDBOX
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <p class="ui-eyebrow">DESIGN SANDBOX
         </p>
         <h1>Auth UI preview
         </h1>
-        <p class="auth-page-intro">Static design copies of the current Auth screens. Sample data and controls are for visual exploration only.
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <p class="ui-description">Static design copies of the current Auth screens. Sample data and controls are for visual exploration only.
         </p>
-        <section class="ui-panel auth-settings-panel">
-          <p class="auth-eyebrow">ACCOUNT CENTER
-          </p>
-          <h2>Signed-in pages
-          </h2>
-          <ul>
-            <li><a href="dashboard.html">Overview</a>
-            </li>
-            <li><a href="security.html">Security settings</a>
-            </li>
-            <li><a href="sessions.html">Sessions and devices</a>
-            </li>
-            <li><a href="accounts.html">Saved accounts</a>
-            </li>
-            <li><a href="admin.html">Administration</a>
-            </li>
-            <li><a href="audit.html">Audit log</a>
-            </li>
-          </ul>
+        <section class="ui-divided-section auth-preview-group" aria-labelledby="auth-preview-account-heading">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <p class="ui-eyebrow">ACCOUNT CENTER</p>
+            <h2 class="ui-heading-title" id="auth-preview-account-heading">Manage an account</h2>
+          </div>
+          <nav class="grid-2 mobile-grid-1 gap-1 m-0" aria-label="Signed-in pages">
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="dashboard.html"><strong>Overview</strong><span>See account status and the next useful action.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="security.html"><strong>Security settings</strong><span>Manage passwords, passkeys, and recovery.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="sessions.html"><strong>Sessions and devices</strong><span>Review signed-in devices and end old sessions.</span></a><a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="connected-apps.html"><strong>Connected applications</strong><span>Review apps you approved and remove access for your account.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="accounts.html"><strong>Accounts</strong><span>Switch between signed-in accounts on this browser.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="profile.html"><strong>Profile</strong><span>Edit standard OpenID Connect profile details and application-specific differences.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="admin.html"><strong>Access &amp; invitations</strong><span>Manage general sign-in access and invitations.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="users.html"><strong>User accounts</strong><span>Search accounts and manage roles or sign-in access.</span></a><a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="admin-apps.html"><strong>Applications</strong><span>Register and manage OAuth or OpenID Connect relying parties.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="audit.html"><strong>Audit log</strong><span>Search and page through account activity and connection details.</span></a>
+          </nav>
         </section>
-        <section class="ui-panel auth-settings-panel">
-          <p class="auth-eyebrow">SIGN-IN AND CONSENT
-          </p>
-          <h2>Public pages
-          </h2>
-          <ul>
-            <li><a href="login.html">Sign in</a>
-            </li>
-            <li><a href="register.html">Create account</a>
-            </li>
-            <li><a href="recover.html">Recover account</a>
-            </li>
-            <li><a href="recovery-keys.html">Recovery keys</a>
-            </li>
-            <li><a href="totp-code.html">Authenticator code</a>
-            </li>
-            <li><a href="totp-enroll.html">Set up authenticator app</a>
-            </li>
-            <li><a href="stepup.html">Verify your identity</a>
-            </li>
-            <li><a href="consent.html">Authorize access</a>
-            </li>
-            <li><a href="authorize-account.html">Choose account for a client</a>
-            </li>
-            <li><a href="choose-accounts.html">Choose saved account</a>
-            </li>
-            <li><a href="confirm.html">Confirm action</a>
-            </li>
-            <li><a href="invitation-created.html">Invitation created</a>
-            </li>
-            <li><a href="message.html">Success message</a>
-            </li>
-            <li><a href="error.html">Error page</a>
-            </li>
-          </ul>
+        <section class="ui-divided-section auth-preview-group" aria-labelledby="auth-preview-signin-heading">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <p class="ui-eyebrow">SIGN-IN AND RECOVERY</p>
+            <h2 class="ui-heading-title" id="auth-preview-signin-heading">Get into an account</h2>
+          </div>
+          <nav class="grid-2 mobile-grid-1 gap-1 m-0" aria-label="Sign-in and recovery pages">
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="login.html"><strong>Sign in</strong><span>Enter an account with a password or passkey.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="register.html"><strong>Create account</strong><span>Register with a one-time invitation.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="recover.html"><strong>Recover account</strong><span>Replace a forgotten password with a recovery key.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="recovery-keys.html"><strong>Recovery keys</strong><span>Save one-time codes for future account recovery.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="totp-code.html"><strong>Authenticator code</strong><span>Verify a sign-in with a six-digit code.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="totp-enroll.html"><strong>Set up authenticator app</strong><span>Connect an app for two-step verification.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="stepup.html"><strong>Verify your identity</strong><span>Confirm a sensitive account action.</span></a>
+          </nav>
+        </section>
+        <section class="ui-divided-section auth-preview-group" aria-labelledby="auth-preview-access-heading">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <p class="ui-eyebrow">ACCESS DECISIONS</p>
+            <h2 class="ui-heading-title" id="auth-preview-access-heading">Review a request or result</h2>
+          </div>
+          <nav class="grid-2 mobile-grid-1 gap-1 m-0" aria-label="Access request and result pages">
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="consent.html"><strong>Authorize access</strong><span>Review what a service can see before allowing it.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="authorize-account.html"><strong>Choose account for a client</strong><span>Select the account to continue with.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="choose-accounts.html"><strong>Choose saved account</strong><span>Pick an account already signed in here.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="confirm.html"><strong>Confirm action</strong><span>Understand the effect before continuing.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="invitation-created.html"><strong>Invitation created</strong><span>Copy and share a new invitation.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="message.html"><strong>Success message</strong><span>See the result after an account action.</span></a>
+            <a class="ui-panel ui-panel--spacious layout-stack gap-half min-w-0 m-0 auth-preview-link" href="error.html"><strong>Error page</strong><span>Understand a problem and find a safe next step.</span></a>
+          </nav>
         </section>
         <p>Return to the <a href="../../index.html">Liner CSS examples</a>.
         </p>
       </main>
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+        <rect x="60" y="60" width="120" height="120"/><rect x="332" y="60" width="120" height="120"/>
+        <rect x="60" y="196" width="120" height="120"/><rect x="196" y="196" width="120" height="120"/>
+        <rect x="196" y="332" width="120" height="120"/><rect x="332" y="332" width="120" height="120"/>
+      </g><g fill="none" stroke="currentColor" stroke-width="12">
+        <rect x="202" y="66" width="108" height="108"/><rect x="338" y="202" width="108" height="108"/>
+        <rect x="66" y="338" width="108" height="108"/>
+      </g></svg>
+        <p>371tti.net</p>
+        <h2>One account for your services</h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
+        <p>Sign in to continue securely to the service you requested.</p>
+      </aside>
     </div>
   </body>
 </html>

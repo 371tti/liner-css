@@ -1538,6 +1538,33 @@ a.ui-avatar {
         grid-template-rows: auto minmax(0, 1fr) auto;
     }
 
+    .ui-app-shell--scroll-mobile {
+        grid-template-rows: auto auto;
+        align-content: start;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: visible;
+    }
+
+    .ui-app-shell--scroll-mobile .ui-app-main {
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .ui-app-shell--scroll-mobile .ui-content-stack--wide {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+        overscroll-behavior: auto;
+    }
+
+    .ui-app-shell--scroll-mobile .ui-topbar {
+        position: static;
+        background: var(--color-bg-0);
+        backdrop-filter: none;
+    }
+
     .ui-sidebar {
         position: relative;
         grid-column: 1;
@@ -1610,6 +1637,47 @@ a.ui-avatar {
     .ui-mobile-nav-icon {
         display: block;
         flex: 0 0 auto;
+    }
+
+    .ui-mobile-nav--scroll {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.3rem calc(0.6rem + env(safe-area-inset-left)) 0.35rem;
+        padding-inline-end: calc(0.6rem + env(safe-area-inset-right));
+        border-block: 0;
+        border-block-end: var(--border-width) solid var(--color-border);
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ui-mobile-nav--scroll a {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        min-width: max-content;
+        min-height: 2.75rem;
+        padding: 0.55rem 0.75rem;
+        border-block-end: 2px solid transparent;
+        border-inline-start-color: transparent;
+        font-size: 0.72rem;
+        white-space: nowrap;
+    }
+
+    .ui-mobile-nav--scroll a[aria-current="page"] {
+        border-block-end-color: var(--color-accent-1);
+        border-inline-start-color: transparent;
+        color: var(--color-text-2);
+        font-weight: 700;
     }
 
     .ui-app-main {

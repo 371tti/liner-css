@@ -12,34 +12,39 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Recover your account
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <h1 class="ui-display-title">Recover your account
         </h1>
-        <p class="auth-page-intro">Use one unused recovery key to replace your password and revoke current sessions.
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <p class="ui-description">Use a recovery key to set a new password.
         </p>
-        <form>
-          <label>Username
-            <input autocomplete="username" maxlength="64" placeholder="Username">
+        <div class="ui-alert ui-state--warning auth-recovery-warning" role="note">
+          <span class="ui-alert-mark" aria-hidden="true"></span>
+          <div><strong>Recovery signs you out.</strong><p>This replaces your password, revokes unused recovery keys and ends all current sessions. Sign in again with your new password.</p></div>
+        </div>
+        <form class="ui-panel ui-panel--spacious auth-public-form layout-stack min-w-0">
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <label for="recover-username">Username</label>
+            <input id="recover-username" autocomplete="username" maxlength="64">
+          </div>
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <label for="recover-key">Recovery key</label>
+            <input id="recover-key" autocomplete="off">
+          </div>
+          <div class="layout-stack gap-half min-w-0 m-0">
+            <label for="recover-password">New password</label>
+            <input id="recover-password" type="password" autocomplete="new-password" minlength="15" maxlength="1024">
+          </div>
+          <label class="auth-checkbox-label" for="recover-remove-factors"><input id="recover-remove-factors" type="checkbox"> I lost access to my authenticator or passkeys. Remove them so I can set up new ones after signing in.
           </label>
-          <label>Recovery key
-            <input autocomplete="off" placeholder="Recovery key">
-          </label>
-          <label>New password
-            <input type="password" autocomplete="new-password" minlength="15" maxlength="1024" placeholder="New password">
-          </label>
-          <label>
-            <input type="checkbox"> I lost access to my authenticator or passkeys; remove them so I can enroll new factors after signing in
-          </label>
-          <p>This also revokes unused recovery keys and all sessions. You will need to sign in with the new password; recovery does not create a session.
-          </p>
-          <button type="button">Recover account and revoke sessions
+          <button class="ui-button-danger ui-button--large" type="button">Recover account
           </button>
         </form>
-        <p><a href="login.html">Sign in</a>
+        <p class="auth-flow-link"><a href="login.html">Return to sign in</a>
         </p>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
         <rect x="60" y="60" width="120" height="120"/>
         <rect x="332" y="60" width="120" height="120"/>
         <rect x="60" y="196" width="120" height="120"/>
@@ -53,6 +58,7 @@
         </p>
         <h2>One account for your services
         </h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
         <p>Sign in to continue securely to the service you requested.
         </p>
       </aside>

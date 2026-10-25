@@ -12,45 +12,42 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-dashboard">
-    <div class="ui-app-shell auth-app-shell">
-      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+    <div class="ui-app-shell auth-app-shell auth-app-shell--mobile-panels">
+      <aside id="auth-sidebar" tabindex="-1" class="ui-sidebar auth-app-sidebar">
+        <a class="ui-brand" href="index.html#auth-main">
         <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
-        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html#auth-main">Overview</a><a class="ui-nav-link" href="accounts.html#auth-main">Accounts</a><a class="ui-nav-link" href="profile.html#auth-main">Profile</a><a class="ui-nav-link" href="connected-apps.html#auth-main">Connected apps</a><a class="ui-nav-link" href="security.html#auth-main">Security</a><a class="ui-nav-link" href="sessions.html#auth-main" aria-current="page">Sessions</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html#auth-main">Access &amp; invitations</a><a class="ui-nav-link" href="users.html#auth-main">Users</a><a class="ui-nav-link" href="admin-apps.html#auth-main">Applications</a><a class="ui-nav-link" href="audit.html#auth-main">Audit log</a></nav>
+        <div class="auth-dashboard-user"><span class="auth-dashboard-user-identity ui-inline-group"><span class="ui-avatar ui-avatar--small ui-avatar-blue" aria-hidden="true">A</span><strong>alex</strong></span>
+          <button class="ui-button-secondary" type="button">Sign out
+          </button>
         </div>
-        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html" aria-current="page">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html">Audit log</a>
-        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
-      </aside>
-      <main class="ui-app-main auth-app-main">
-        <header class="ui-topbar auth-app-topbar">
-          <div>
-            <p class="auth-eyebrow">Account center
+      </aside><main id="auth-main" tabindex="-1" class="ui-app-main auth-app-main min-w-0">
+        <header class="ui-topbar auth-app-topbar"><a class="ui-icon-button auth-mobile-back-link" href="#auth-sidebar" aria-label="Back to account navigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg></a><div>
+            <p class="ui-eyebrow">Account center
             </p>
             <h1>Sessions and devices
             </h1>
           </div>
-          <div class="auth-dashboard-user"><strong>alex</strong>
-            <button type="button">Sign out
-            </button>
-          </div>
+
         </header>
         <section class="ui-content-stack--wide auth-app-content">
-          <p class="auth-page-intro">Review devices that have access to this account. Ending a session signs that device out.
+          <p class="ui-description">Review devices that have access to this account. Ending a session signs that device out.
           </p>
-          <section class="auth-session-list" aria-labelledby="sessions-heading">
+          <section class="auth-session-list layout-stack m-0" aria-labelledby="sessions-heading">
             <div>
-              <p class="auth-eyebrow">ACTIVE SESSIONS
+              <p class="ui-eyebrow">ACTIVE SESSIONS
               </p>
               <h2 id="sessions-heading">Devices and browsers
               </h2>
               <p>IP address and browser details are approximate connection metadata reported by your browser and network.
               </p>
             </div>
-            <article class="ui-panel auth-session-card auth-session-card--current">
-              <div class="auth-session-card-heading">
+            <article class="ui-panel ui-panel--spacious auth-session-card auth-session-card--current">
+              <div class="auth-session-card-heading ui-heading-row">
                 <h3>Current session
-                </h3><span class="auth-current-session">This session</span>
+                </h3><span class="ui-badge ui-state--success">This session</span>
               </div>
-              <dl>
+              <dl class="grid-2 mobile-grid-1">
                 <div>
                   <dt>Started
                   </dt>
@@ -77,14 +74,14 @@
                 </div>
               </dl>
             </article>
-            <article class="ui-panel auth-session-card">
-              <div class="auth-session-card-heading">
+            <article class="ui-panel ui-panel--spacious auth-session-card">
+              <div class="auth-session-card-heading ui-heading-row">
                 <h3>Other session
                 </h3>
-                <button type="button">Sign out this session
+                <button class="ui-button-danger" type="button">Sign out this session
                 </button>
               </div>
-              <dl>
+              <dl class="grid-2 mobile-grid-1">
                 <div>
                   <dt>Started
                   </dt>
@@ -112,22 +109,18 @@
               </dl>
             </article>
           </section>
-          <section class="ui-panel auth-danger-panel">
-            <p class="auth-eyebrow">SIGN OUT
+          <section class="ui-panel ui-panel--spacious ui-state--warning auth-danger-panel">
+            <p class="ui-eyebrow">SIGN OUT
             </p>
             <h2>Sign out everywhere
             </h2>
             <p>This revokes every active session for <strong>alex</strong>, including this browser and other devices. You will need to sign in again.
             </p>
-            <button type="button">Sign out all devices
+            <button class="ui-button-danger" type="button">Sign out all devices
             </button>
           </section>
         </section>
-        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
-        </footer>
       </main>
-      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
-      </nav>
     </div>
   </body>
 </html>

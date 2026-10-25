@@ -12,116 +12,98 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-dashboard">
-    <div class="ui-app-shell auth-app-shell">
-      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+    <div class="ui-app-shell auth-app-shell auth-app-shell--mobile-panels">
+      <aside id="auth-sidebar" tabindex="-1" class="ui-sidebar auth-app-sidebar">
+        <a class="ui-brand" href="index.html#auth-main">
         <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
-        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html#auth-main">Overview</a><a class="ui-nav-link" href="accounts.html#auth-main">Accounts</a><a class="ui-nav-link" href="profile.html#auth-main">Profile</a><a class="ui-nav-link" href="connected-apps.html#auth-main">Connected apps</a><a class="ui-nav-link" href="security.html#auth-main">Security</a><a class="ui-nav-link" href="sessions.html#auth-main">Sessions</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html#auth-main">Access &amp; invitations</a><a class="ui-nav-link" href="users.html#auth-main">Users</a><a class="ui-nav-link" href="admin-apps.html#auth-main">Applications</a><a class="ui-nav-link" href="audit.html#auth-main" aria-current="page">Audit log</a></nav>
+        <div class="auth-dashboard-user"><span class="auth-dashboard-user-identity ui-inline-group"><span class="ui-avatar ui-avatar--small ui-avatar-blue" aria-hidden="true">A</span><strong>alex</strong></span>
+          <button class="ui-button-secondary" type="button">Sign out
+          </button>
         </div>
-        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html" aria-current="page">Audit log</a>
-        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
-      </aside>
-      <main class="ui-app-main auth-app-main">
-        <header class="ui-topbar auth-app-topbar">
-          <div>
-            <p class="auth-eyebrow">Account center
+      </aside><main id="auth-main" tabindex="-1" class="ui-app-main auth-app-main min-w-0">
+        <header class="ui-topbar auth-app-topbar"><a class="ui-icon-button auth-mobile-back-link" href="#auth-sidebar" aria-label="Back to account navigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg></a><div>
+            <p class="ui-eyebrow">Account center
             </p>
             <h1>Audit log
             </h1>
           </div>
-          <div class="auth-dashboard-user"><strong>alex</strong>
-            <button type="button">Sign out
-            </button>
-          </div>
+
         </header>
         <section class="ui-content-stack--wide auth-app-content">
-          <p class="auth-page-intro">Recent account and access changes, with connection details recorded at the time.
+          <p class="ui-description">Recent account and access changes, with connection details recorded at the time.
           </p>
-          <section class="ui-panel auth-settings-panel">
-            <div class="auth-table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Actor
-                    </th>
-                    <th>Action
-                    </th>
-                    <th>Target
-                    </th>
-                    <th>Time
-                    </th>
-                    <th>IP
-                    </th>
-                    <th>Reported browser
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>alex
-                    </td>
-                    <td>Password changed
-                    </td>
-                    <td>alex
-                    </td>
-                    <td>21 Oct 2026, 09:42
-                    </td>
-                    <td>192.0.2.18
-                    </td>
-                    <td>Firefox 132 · Windows
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>alex
-                    </td>
-                    <td>Session revoked
-                    </td>
-                    <td>sam
-                    </td>
-                    <td>20 Oct 2026, 18:14
-                    </td>
-                    <td>192.0.2.18
-                    </td>
-                    <td>Firefox 132 · Windows
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>system
-                    </td>
-                    <td>Sign-in succeeded
-                    </td>
-                    <td>design-team
-                    </td>
-                    <td>20 Oct 2026, 15:29
-                    </td>
-                    <td>198.51.100.24
-                    </td>
-                    <td>Safari · iOS
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>alex
-                    </td>
-                    <td>Invitation created
-                    </td>
-                    <td>invite-01J8…
-                    </td>
-                    <td>20 Oct 2026, 10:02
-                    </td>
-                    <td>192.0.2.18
-                    </td>
-                    <td>Firefox 132 · Windows
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+          <section class="ui-panel ui-panel--spacious layout-stack gap-1 min-w-0 m-0" aria-labelledby="auth-audit-events-heading">
+            <div class="auth-audit-heading ui-heading-row">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <p class="ui-eyebrow">ACCOUNT ACTIVITY</p>
+                <h2 class="ui-heading-title" id="auth-audit-events-heading">Audit events</h2>
+                <p>568 matching events · Page 1 of 12 · Newest first</p>
+              </div>
+              <span class="ui-badge ui-state--neutral">4 sample events</span>
             </div>
+            <div class="auth-admin-search">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <label for="audit-search">Search actor, action, target, IP address, or browser</label>
+                <input id="audit-search" type="search" name="q" value="" maxlength="100" readonly>
+              </div>
+              <div class="ui-inline-group">
+                <button class="ui-button-primary" type="button">Search</button>
+              </div>
+            </div>
+            <ol class="ui-timeline auth-audit-timeline" aria-label="Recent account events">
+              <li class="ui-timeline-item">
+                <span class="ui-state--info" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <div class="ui-heading-row"><strong>Password changed</strong><time datetime="2026-10-21T09:42">21 Oct 2026 · 09:42</time></div>
+                  <p>alex changed the password for alex.</p>
+                  <dl class="grid-2 mobile-grid-1 auth-audit-meta">
+                    <div><dt>IP address</dt><dd><code>192.0.2.18</code></dd></div>
+                    <div><dt>Browser</dt><dd>Firefox 132 · Windows</dd></div>
+                  </dl>
+                </div>
+              </li>
+              <li class="ui-timeline-item">
+                <span class="ui-state--warning" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <div class="ui-heading-row"><strong>Session revoked</strong><time datetime="2026-10-20T18:14">20 Oct 2026 · 18:14</time></div>
+                  <p>alex ended a session for sam.</p>
+                  <dl class="grid-2 mobile-grid-1 auth-audit-meta">
+                    <div><dt>IP address</dt><dd><code>192.0.2.18</code></dd></div>
+                    <div><dt>Browser</dt><dd>Firefox 132 · Windows</dd></div>
+                  </dl>
+                </div>
+              </li>
+              <li class="ui-timeline-item">
+                <span class="ui-state--success" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <div class="ui-heading-row"><strong>Sign-in succeeded</strong><time datetime="2026-10-20T15:29">20 Oct 2026 · 15:29</time></div>
+                  <p>system recorded a successful sign-in for design-team.</p>
+                  <dl class="grid-2 mobile-grid-1 auth-audit-meta">
+                    <div><dt>IP address</dt><dd><code>198.51.100.24</code></dd></div>
+                    <div><dt>Browser</dt><dd>Safari · iOS</dd></div>
+                  </dl>
+                </div>
+              </li>
+              <li class="ui-timeline-item">
+                <span class="ui-state--neutral" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <div class="ui-heading-row"><strong>Invitation created</strong><time datetime="2026-10-20T10:02">20 Oct 2026 · 10:02</time></div>
+                  <p>alex created invitation invite-01J8….</p>
+                  <dl class="grid-2 mobile-grid-1 auth-audit-meta">
+                    <div><dt>IP address</dt><dd><code>192.0.2.18</code></dd></div>
+                    <div><dt>Browser</dt><dd>Firefox 132 · Windows</dd></div>
+                  </dl>
+                </div>
+              </li>
+            </ol>
+            <nav class="ui-inline-group auth-admin-pagination" aria-label="Audit log pages">
+              <span>Page 1 of 12</span>
+              <a class="ui-button ui-button-secondary" href="audit.html?page=2">Next</a>
+            </nav>
           </section>
         </section>
-        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
-        </footer>
       </main>
-      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
-      </nav>
     </div>
   </body>
 </html>

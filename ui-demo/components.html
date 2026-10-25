@@ -30,7 +30,7 @@
         <section class="layout-stack gap-1 m-0">
             <p class="ui-eyebrow">COMPONENT LIBRARY</p>
             <h1 class="ui-display-title">UIパターン</h1>
-            <p class="ui-description">フォームや通知、データ一覧に加えて、タスクボードとカレンダーの表示例を確認できます。</p>
+            <p class="ui-description">基本パーツからアプリシェル、分析ビューまで、Liner CSSのUIコンポーネントを用途ごとに確認できます。</p>
         </section>
 
         <section class="ui-divided-section" aria-labelledby="navigation-title">
@@ -464,6 +464,261 @@
                     </table>
                 </div>
             </article>
+        </section>
+
+        <section class="ui-divided-section" aria-labelledby="controls-title">
+            <div class="ui-heading-row">
+                <div>
+                    <p class="ui-eyebrow">09 / CONTROLS</p>
+                    <h2 class="ui-heading-title" id="controls-title">入力と操作</h2>
+                </div>
+            </div>
+
+            <div class="grid-2 tablet-grid-2 mobile-grid-1 m-0">
+                <article class="ui-panel">
+                    <h3 class="ui-panel-title">設定スイッチ</h3>
+                    <div class="layout-stack gap-1 m-0">
+                        <div class="ui-separated-row">
+                            <div><strong>週次レポート</strong><small class="ui-helper-label">毎週月曜日にメールで受け取ります。</small></div>
+                            <label class="ui-switch">
+                                <span class="visually-hidden">週次レポートを受け取る</span>
+                                <input class="ui-switch-input" type="checkbox" role="switch" checked />
+                                <span class="ui-switch-track" aria-hidden="true"></span>
+                            </label>
+                        </div>
+                        <div class="ui-separated-row">
+                            <div><strong>製品のお知らせ</strong><small class="ui-helper-label">新機能やメンテナンス情報を受け取ります。</small></div>
+                            <label class="ui-switch">
+                                <span class="visually-hidden">製品のお知らせを受け取る</span>
+                                <input class="ui-switch-input" type="checkbox" role="switch" />
+                                <span class="ui-switch-track" aria-hidden="true"></span>
+                            </label>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ui-panel">
+                    <h3 class="ui-panel-title">操作のサイズと種類</h3>
+                    <div class="layout-stack gap-1 m-0">
+                        <div class="ui-action-group">
+                            <button class="ui-dropdown-trigger" type="button">今月</button>
+                            <button class="ui-button-primary ui-button--large" type="button">レポートを作成</button>
+                        </div>
+                        <div class="ui-action-group">
+                            <button class="ui-icon-button ui-icon-button--small" type="button" aria-label="その他の操作">•••</button>
+                            <button class="ui-icon-button ui-icon-button--large" type="button" aria-label="通知">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15c0-1.5-2-1.5-2-7.5ZM8 17h4" /></svg>
+                                <span class="ui-notification-dot" aria-hidden="true"></span>
+                            </button>
+                            <a class="ui-more-link" href="#analytics-title">詳細を見る</a>
+                        </div>
+                        <a class="ui-more-link ui-more-link--divider" href="#app-shell-title">アプリシェルの例</a>
+                    </div>
+                </article>
+
+                <article class="ui-panel">
+                    <h3 class="ui-panel-title">横スクロールするモバイルナビ</h3>
+                    <p class="ui-helper-label">スマートフォン幅で表示されるナビゲーションです。</p>
+                    <nav class="ui-mobile-nav ui-mobile-nav--scroll" aria-label="モバイル用コンポーネントナビ">
+                        <a href="#navigation-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/layout-dashboard.svg')" aria-hidden="true"></span><span>概要</span></a>
+                        <a href="#analytics-title" aria-current="page"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/history.svg')" aria-hidden="true"></span><span>分析</span></a>
+                        <a href="#filters-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/list.svg')" aria-hidden="true"></span><span>データ一覧</span></a>
+                        <a href="#controls-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/settings.svg')" aria-hidden="true"></span><span>設定</span></a>
+                    </nav>
+                </article>
+            </div>
+        </section>
+
+        <section class="ui-divided-section" aria-labelledby="app-shell-title">
+            <div class="ui-heading-row">
+                <div>
+                    <p class="ui-eyebrow">10 / APPLICATION SHELL</p>
+                    <h2 class="ui-heading-title" id="app-shell-title">アプリシェルとナビゲーション</h2>
+                </div>
+                <a class="ui-more-link" href="dashboard.html">ダッシュボード全体を見る</a>
+            </div>
+
+            <div class="ui-app-shell ui-app-shell--scroll-mobile" role="region" aria-label="アプリシェルのプレビュー">
+                <aside class="ui-sidebar" aria-label="ワークスペースナビゲーション">
+                    <a class="ui-brand" href="#app-shell-title">
+                        <span class="ui-brand-mark" aria-hidden="true">L</span>
+                        <span class="ui-brand-name">LINER<small class="ui-brand-caption">WORKSPACE</small></span>
+                    </a>
+
+                    <div class="ui-workspace-switcher min-w-0">
+                        <span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">B</span>
+                        <span class="ui-truncate">Bluebird Studio</span>
+                        <svg class="ui-workspace-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+                    </div>
+
+                    <nav class="ui-sidebar-nav" aria-label="メインナビゲーション">
+                        <span class="ui-nav-caption">ワークスペース</span>
+                        <a class="ui-nav-link" href="#app-shell-title" aria-current="page">
+                            <svg class="ui-nav-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1" /><rect x="11.5" y="2.5" width="6" height="6" rx="1" /><rect x="2.5" y="11.5" width="6" height="6" rx="1" /><rect x="11.5" y="11.5" width="6" height="6" rx="1" /></svg>
+                            <span>概要</span>
+                        </a>
+                        <a class="ui-nav-link" href="#analytics-title">
+                            <svg class="ui-nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16.5h14M4.5 13l3.3-3.5 2.7 2 5-6" /><path d="M12.5 5.5h3v3" /></svg>
+                            <span>分析</span>
+                        </a>
+                        <a class="ui-nav-link" href="#filters-title">
+                            <svg class="ui-nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12" /><circle cx="2.5" cy="5" r=".5" /><circle cx="2.5" cy="10" r=".5" /><circle cx="2.5" cy="15" r=".5" /></svg>
+                            <span>データ一覧</span>
+                        </a>
+                    </nav>
+
+                    <div class="ui-status-summary"><span class="ui-status-dot" aria-hidden="true"></span><span>すべてのシステムが正常です</span></div>
+
+                    <a class="ui-profile-menu" href="#controls-title">
+                        <span class="ui-avatar ui-avatar-purple" aria-hidden="true">花</span>
+                        <span class="ui-profile-details">山田 花子<small>オーナー</small></span>
+                        <span aria-hidden="true">•••</span>
+                    </a>
+                </aside>
+
+                <div class="ui-app-main min-w-0">
+                    <header class="ui-topbar">
+                        <div class="ui-context-line"><span>Bluebird Studio</span><span aria-hidden="true">/</span><strong>概要</strong></div>
+                        <div class="ui-action-group">
+                            <form class="ui-search-field" role="search" action="#analytics-title">
+                                <label class="visually-hidden" for="component-search">ワークスペースを検索</label>
+                                <svg class="ui-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+                                <input class="ui-search-input" id="component-search" type="search" placeholder="検索" />
+                            </form>
+                            <button class="ui-icon-button ui-icon-button--large" type="button" aria-label="通知">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15c0-1.5-2-1.5-2-7.5ZM8 17h4" /></svg>
+                                <span class="ui-notification-dot" aria-hidden="true"></span>
+                            </button>
+                            <a class="ui-avatar ui-avatar--small ui-avatar-purple" href="#controls-title" aria-label="山田 花子のプロフィール">花</a>
+                        </div>
+                    </header>
+
+                    <div class="ui-content-stack--wide">
+                        <section class="ui-heading-row ui-heading-row--end" aria-labelledby="shell-page-title">
+                            <div>
+                                <p class="ui-eyebrow">SATURDAY, OCTOBER 17</p>
+                                <h3 class="ui-display-title" id="shell-page-title">ワークスペースの概要</h3>
+                                <p class="ui-description">サイドバー、トップバー、ページ内コンテンツを組み合わせた基本レイアウトです。</p>
+                            </div>
+                            <div class="ui-action-group"><button class="ui-dropdown-trigger" type="button">今月</button><button class="ui-button-primary ui-button--large" type="button">レポートを作成</button></div>
+                        </section>
+
+                        <section class="grid-3 tablet-grid-2 mobile-grid-2 gap-1 m-0" aria-label="主要指標">
+                            <article class="ui-stat-card min-w-0">
+                                <div><span>総売上</span><span>今月</span></div>
+                                <strong>¥8,420,500</strong>
+                                <div><span class="ui-trend ui-state--success">↗ 12.8%</span><span>前月比</span><svg class="ui-sparkline" viewBox="0 0 88 28" aria-hidden="true"><path d="M2 22 14 18 25 20 37 11 49 15 61 8 73 10 86 3" /></svg></div>
+                            </article>
+                            <article class="ui-stat-card min-w-0">
+                                <div><span>アクティブユーザー</span><span>今月</span></div>
+                                <strong>24,892</strong>
+                                <div><span class="ui-trend ui-state--success">↗ 8.2%</span><span>前月比</span><svg class="ui-sparkline" viewBox="0 0 88 28" aria-hidden="true"><path d="M2 20 14 17 25 19 37 13 49 14 61 8 73 12 86 5" /></svg></div>
+                            </article>
+                            <article class="ui-stat-card min-w-0">
+                                <div><span>コンバージョン率</span><span>今月</span></div>
+                                <strong>3.64%</strong>
+                                <div><span class="ui-trend ui-state--danger">↘ 0.4%</span><span>前月比</span><svg class="ui-sparkline ui-state--danger" viewBox="0 0 88 28" aria-hidden="true"><path d="m2 5 12 3 11-1 12 6 12-2 12 6 12-1 13 8" /></svg></div>
+                            </article>
+                        </section>
+                    </div>
+                </div>
+
+                <nav class="ui-mobile-nav" aria-label="ワークスペース">
+                    <a href="#app-shell-title" aria-current="page"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/layout-dashboard.svg')" aria-hidden="true"></span><span>概要</span></a>
+                    <a href="#analytics-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/history.svg')" aria-hidden="true"></span><span>分析</span></a>
+                    <a href="#filters-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/list.svg')" aria-hidden="true"></span><span>データ</span></a>
+                    <a href="#controls-title"><span class="ui-mobile-nav-icon" style="--ui-mobile-icon: url('../static/icons/settings.svg')" aria-hidden="true"></span><span>設定</span></a>
+                </nav>
+            </div>
+        </section>
+
+        <section class="ui-divided-section" aria-labelledby="analytics-title">
+            <div class="ui-heading-row">
+                <div>
+                    <p class="ui-eyebrow">11 / ANALYTICS</p>
+                    <h2 class="ui-heading-title" id="analytics-title">指標、グラフ、フィード</h2>
+                </div>
+                <div class="ui-action-group"><button class="ui-dropdown-trigger" type="button">過去30日</button><a class="ui-button-secondary" href="dashboard.html#reports">ダッシュボード</a></div>
+            </div>
+
+            <div class="grid-12 gap-1 m-0 y-start">
+                <article class="ui-panel ui-panel--spacious min-w-0 col-span-8 tablet-col-span-5 mobile-col-span-full">
+                    <div class="ui-heading-row">
+                        <div><p class="ui-eyebrow">パフォーマンス</p><h3 class="ui-panel-title">売上の推移</h3></div>
+                        <a class="ui-more-link" href="dashboard.html#reports">詳細を見る</a>
+                    </div>
+                    <div class="ui-chart-summary"><strong>¥8,420,500</strong><span class="ui-trend ui-state--success">↗ 12.8%</span><span>前月より</span></div>
+                    <figure class="ui-chart">
+                        <svg viewBox="0 0 700 250" role="img" aria-labelledby="component-chart-title component-chart-description">
+                            <title id="component-chart-title">月間売上の推移</title>
+                            <desc id="component-chart-description">1月から10月にかけて売上が全体的に増加しています。</desc>
+                            <defs><linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-accent-1)" stop-opacity="0.32" /><stop offset="100%" stop-color="var(--color-accent-1)" stop-opacity="0" /></linearGradient></defs>
+                            <g class="ui-chart-grid-lines"><path d="M30 30H680M30 78H680M30 126H680M30 174H680M30 222H680" /></g>
+                            <path class="ui-chart-area" d="M30 190 C70 178 78 168 102 172 S150 152 174 160 S220 132 246 144 S294 123 318 130 S366 96 390 112 S438 105 462 92 S510 74 534 83 S582 55 606 66 S654 38 680 43 V222 H30Z" />
+                            <path class="ui-chart-line" d="M30 190 C70 178 78 168 102 172 S150 152 174 160 S220 132 246 144 S294 123 318 130 S366 96 390 112 S438 105 462 92 S510 74 534 83 S582 55 606 66 S654 38 680 43" />
+                            <circle class="ui-chart-point" cx="680" cy="43" r="4.5" />
+                        </svg>
+                        <figcaption class="ui-chart-axis-labels"><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span></figcaption>
+                    </figure>
+                    <div class="ui-chart-legend"><span><i aria-hidden="true"></i> 売上</span><span>目標を上回っています</span></div>
+                </article>
+
+                <article class="ui-panel ui-panel--spacious min-w-0 col-span-4 tablet-col-span-3 mobile-col-span-full">
+                    <div class="ui-heading-row"><div><p class="ui-eyebrow">チャネル</p><h3 class="ui-panel-title">流入元</h3></div><button class="ui-icon-button ui-icon-button--small" type="button" aria-label="流入元のその他の操作">•••</button></div>
+                    <div class="layout-stack gap-1 m-0">
+                        <div><div class="ui-value-row ui-value-row--small"><span>オーガニック検索</span><strong>42%</strong></div><progress class="ui-progress-bar" value="42" max="100" aria-label="オーガニック検索 42%">42%</progress></div>
+                        <div><div class="ui-value-row ui-value-row--small"><span>ダイレクト</span><strong>28%</strong></div><progress class="ui-progress-bar ui-state--info" value="28" max="100" aria-label="ダイレクト 28%">28%</progress></div>
+                        <div><div class="ui-value-row ui-value-row--small"><span>ソーシャル</span><strong>18%</strong></div><progress class="ui-progress-bar ui-state--purple" value="18" max="100" aria-label="ソーシャル 18%">18%</progress></div>
+                    </div>
+                    <div class="ui-value-row ui-value-row--divider"><span>合計セッション</span><strong>18,492</strong></div>
+                </article>
+
+                <article class="ui-panel ui-panel--spacious min-w-0 col-span-5 tablet-col-span-4 mobile-col-span-full">
+                    <div class="ui-heading-row"><div><p class="ui-eyebrow">RECENT ACTIVITY</p><h3 class="ui-panel-title">更新フィード</h3></div><span class="ui-count">3</span></div>
+                    <ul class="ui-feed">
+                        <li class="ui-feed-item"><span class="ui-avatar ui-avatar--small ui-avatar-blue" aria-hidden="true">葵</span><span><strong>佐藤 葵</strong> が請求書を送信しました<time datetime="2026-10-17T10:42">10:42</time></span></li>
+                        <li class="ui-feed-item"><span class="ui-avatar ui-avatar--small ui-avatar-purple" aria-hidden="true">花</span><span><strong>田中 花子</strong> がチームに参加しました<time datetime="2026-10-17T09:18">09:18</time></span></li>
+                        <li class="ui-feed-item"><span class="ui-avatar ui-avatar--small ui-avatar-green" aria-hidden="true">陸</span><span><strong>鈴木 陸</strong> がプロジェクトを作成しました<time datetime="2026-10-16T16:05">昨日</time></span></li>
+                    </ul>
+                    <a class="ui-more-link ui-more-link--divider" href="#activity-title">すべての更新を見る</a>
+                </article>
+
+                <article class="ui-panel ui-panel--flush min-w-0 col-span-7 tablet-col-span-4 mobile-col-span-full">
+                    <div class="ui-heading-row p-1"><div><p class="ui-eyebrow">DATA TABLE</p><h3 class="ui-panel-title">コンパクトなデータ一覧</h3></div><button class="ui-icon-button ui-icon-button--small" type="button" aria-label="一覧のその他の操作">•••</button></div>
+                    <div class="ui-scroll-x">
+                        <table class="ui-data-table ui-data-table--compact">
+                            <thead><tr><th scope="col">プロジェクト</th><th scope="col">担当者</th><th scope="col">進捗</th><th scope="col">状態</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">ECサイトの更新</th><td>佐藤 葵</td><td>72%</td><td><span class="ui-badge ui-state--success">順調</span></td></tr>
+                                <tr><th scope="row">ブランドガイド</th><td>田中 花子</td><td>48%</td><td><span class="ui-badge ui-state--warning">確認中</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <footer class="ui-footer-row"><span>最終更新: 5分前</span><span>データはデモ用です</span></footer>
+        </section>
+
+        <section class="ui-divided-section" aria-labelledby="specialized-title">
+            <div class="ui-heading-row">
+                <div>
+                    <p class="ui-eyebrow">12 / SPECIALIZED UI</p>
+                    <h2 class="ui-heading-title" id="specialized-title">領域別の画面パターン</h2>
+                </div>
+            </div>
+            <div class="grid-2 tablet-grid-2 mobile-grid-1 m-0">
+                <article class="ui-panel">
+                    <h3 class="ui-panel-title">メディアプレーヤー</h3>
+                    <p>楽曲検索、再生リスト、プレーヤーなど、音楽アプリ向けのUIパターンをまとめています。</p>
+                    <a class="ui-button-secondary" href="media.html">メディアデモを見る</a>
+                </article>
+                <article class="ui-panel">
+                    <h3 class="ui-panel-title">インタラクティブマップ</h3>
+                    <p>地図、検索候補、場所カード、地図コントロールなどのUIパターンをまとめています。</p>
+                    <a class="ui-button-secondary" href="map.html">マップデモを見る</a>
+                </article>
+            </div>
         </section>
 
         <footer class="ui-toolbar ui-toolbar--bottom flex-row x-between y-center max-w-wide">

@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Authorize access · Auth design preview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Authorize access · Auth design preview</title>
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/favicon-180.png">
@@ -12,52 +13,138 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Authorize access
-        </h1>
-        <p class="auth-page-intro"><strong>Example Dashboard</strong> is requesting access.
-        </p>
-        <p>Signed in as <strong>alex</strong>.
-        </p>
-        <section class="ui-panel auth-settings-panel">
-          <p class="auth-eyebrow">PERMISSIONS
-          </p>
-          <h2>Requested permissions
-          </h2>
-          <ul>
-            <li><strong>openid</strong>: Verify your identity
-            </li>
-            <li><strong>profile</strong>: View your display name
-            </li>
-            <li><strong>email</strong>: View your email address
-            </li>
-          </ul>
-          <form>
-            <button type="button">Allow
-            </button>
-            <button type="button">Deny
-            </button>
-          </form>
-        </section>
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <p class="ui-eyebrow">OPENID CONNECT</p>
+        <h1 class="ui-display-title">Review access</h1>
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <div class="auth-app-card-heading auth-consent-app-heading">
+          <span class="auth-app-icon auth-app-icon--fallback" aria-hidden="true">E</span>
+          <div><p class="ui-description"><strong>Example Dashboard</strong> wants to sign in as <strong>alex</strong>.</p><p class="auth-consent-description">Choose which details this app can receive.</p></div>
+        </div>
+
+        <form class="layout-stack gap-1 min-w-0 auth-consent-main">
+          <input type="hidden" name="scopes" value="openid">
+          <section class="ui-panel ui-panel--spacious auth-consent-permissions layout-stack gap-1 min-w-0" aria-labelledby="scope-heading">
+            <div class="auth-consent-section-heading"><h2 class="ui-panel-title" id="scope-heading">Choose what to share</h2></div>
+
+            <div class="auth-consent-claim" role="group" aria-label="Required sign-in">
+              <span class="auth-consent-claim-copy"><strong>Sign in</strong></span>
+              <span class="ui-badge ui-state--warning">Required</span>
+            </div>
+
+            <div class="auth-consent-fieldset" role="group" aria-label="Profile details" data-consent-scope="profile">
+              <details class="auth-consent-scope-details" data-consent-category-disclosure>
+                <summary class="auth-consent-scope">
+                  <span class="auth-consent-copy"><strong>Profile details</strong></span>
+                  <span class="ui-badge ui-state--warning">Required</span>
+                  <label class="ui-switch"><span class="visually-hidden">Select default profile details or clear all profile details</span><input class="ui-switch-input auth-consent-parent-toggle" type="checkbox" role="checkbox" data-consent-parent checked><span class="ui-switch-track" aria-hidden="true"></span></label>
+                </summary>
+                <div class="auth-consent-claims auth-consent-claims--compact">
+                  <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Full name</strong></span><label class="ui-switch"><span class="visually-hidden">Share full name</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="name" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="name" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-name"><span>Full name</span><input id="consent-name" name="edit_name" data-consent-profile-field="name" value="Alex Morgan" maxlength="2048" data-consent-account-value="Alex Morgan"></label></div></div>
+                  </details>
+                                                                                          <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Username</strong></span><label class="ui-switch"><span class="visually-hidden">Share username</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="preferred_username" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="preferred_username" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-username"><span>Username</span><input id="consent-username" name="edit_preferred_username" data-consent-profile-field="preferred_username" value="alex" maxlength="2048" data-consent-account-value="alex"></label></div></div>
+                  </details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure data-consent-claim="picture" data-consent-picture-app-url="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%237c3aed%22/%3E%3Ccircle cx=%2232%22 cy=%2223%22 r=%2212%22 fill=%22white%22/%3E%3Cpath d=%22M10 62c2-17 10-25 22-25s20 8 22 25%22 fill=%22white%22/%3E%3C/svg%3E" data-consent-picture-account-url="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%230f766e%22/%3E%3Ccircle cx=%2232%22 cy=%2223%22 r=%2212%22 fill=%22white%22/%3E%3Cpath d=%22M10 62c2-17 10-25 22-25s20 8 22 25%22 fill=%22white%22/%3E%3C/svg%3E" open>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Profile picture</strong></span><span class="ui-badge ui-state--neutral" data-consent-override-badge>Override</span><label class="ui-switch"><span class="visually-hidden">Share profile picture</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="picture" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="picture" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content" data-avatar-cropper>
+                      <label class="ui-form-field"><span>PNG or JPEG · up to 2 MB</span><input id="consent-avatar-upload" data-avatar-input type="file" name="avatar" accept="image/png,image/jpeg"></label>
+                      <p class="ui-description">Choose a square crop after selecting the picture.</p>
+                      <div class="auth-avatar-crop" data-avatar-crop hidden>
+                        <p class="ui-description">Drag to position. Use the arrow keys when focused.</p>
+                        <div class="auth-avatar-crop-viewport" data-avatar-viewport tabindex="0" role="group" aria-label="Position profile picture crop"><canvas data-avatar-image aria-hidden="true"></canvas></div>
+                        <label class="auth-avatar-crop-zoom"><span>Zoom</span><input data-avatar-zoom type="range" min="1" max="3" step="0.01" value="1"></label>
+                        <button class="ui-button-secondary" type="button" data-avatar-apply>Apply crop</button>
+                        <p class="ui-description" data-avatar-status aria-live="polite"></p>
+                      </div>
+                    </div>
+                  </details>
+                                                                        <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Time zone</strong></span><label class="ui-switch"><span class="visually-hidden">Share time zone</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="zoneinfo" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="zoneinfo" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-zoneinfo"><span>Time zone</span><input id="consent-zoneinfo" name="edit_zoneinfo" data-consent-profile-field="zoneinfo" value="" maxlength="2048" data-consent-account-value=""></label></div></div>
+                  </details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Locale</strong></span><label class="ui-switch"><span class="visually-hidden">Share locale</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="locale" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="locale" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-locale"><span>Locale</span><input id="consent-locale" name="edit_locale" data-consent-profile-field="locale" value="en" maxlength="2048" data-consent-account-value="en"></label></div></div>
+                  </details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Given Name</strong></span><label class="ui-switch"><span class="visually-hidden">Share given name</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="given_name" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="given_name" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Given Name</span><input name="edit_given_name" data-consent-profile-field="given_name" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Family Name</strong></span><label class="ui-switch"><span class="visually-hidden">Share family name</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="family_name" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="family_name" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Family Name</span><input name="edit_family_name" data-consent-profile-field="family_name" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Middle Name</strong></span><label class="ui-switch"><span class="visually-hidden">Share middle name</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="middle_name" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="middle_name" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Middle Name</span><input name="edit_middle_name" data-consent-profile-field="middle_name" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Nickname</strong></span><label class="ui-switch"><span class="visually-hidden">Share nickname</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="nickname" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="nickname" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Nickname</span><input name="edit_nickname" data-consent-profile-field="nickname" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Profile</strong></span><label class="ui-switch"><span class="visually-hidden">Share profile</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="profile" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="profile" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Profile</span><input name="edit_profile" data-consent-profile-field="profile" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Website</strong></span><label class="ui-switch"><span class="visually-hidden">Share website</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="website" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="website" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Website</span><input name="edit_website" data-consent-profile-field="website" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Gender</strong></span><label class="ui-switch"><span class="visually-hidden">Share gender</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="gender" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="gender" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Gender</span><input name="edit_gender" data-consent-profile-field="gender" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <details class="auth-consent-claim-item" data-consent-disclosure><summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Birthdate</strong></span><label class="ui-switch"><span class="visually-hidden">Share birthdate</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="birthdate" data-consent-state-toggle data-consent-item-toggle><span class="ui-switch-track" aria-hidden="true"></span></label></summary><input type="hidden" name="consent_claims" value="birthdate" data-consent-hidden disabled><div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label><span>Birthdate</span><input name="edit_birthdate" data-consent-profile-field="birthdate" value="" maxlength="2048" data-consent-account-value=""></label></div></div></details>
+                  <div class="auth-consent-claim" data-consent-claim="updated_at" data-consent-account-value="1761379200"><span class="auth-consent-claim-copy"><strong>Updated at</strong></span><label class="ui-switch"><span class="visually-hidden">Share update time</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="updated_at" data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="auth-consent-fieldset" role="group" aria-label="Email address" data-consent-scope="email">
+              <details class="auth-consent-scope-details" data-consent-category-disclosure>
+                <summary class="auth-consent-scope"><span class="auth-consent-copy"><strong>Email address</strong></span><span class="ui-badge ui-state--neutral">Requested</span><label class="ui-switch"><span class="visually-hidden">Select all or none of the requested email details</span><input class="ui-switch-input auth-consent-parent-toggle" type="checkbox" role="checkbox" data-consent-parent checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                <div class="auth-consent-claims auth-consent-claims--compact">
+                  <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Email</strong></span><span class="ui-badge ui-state--neutral">Requested</span><span class="ui-badge ui-state--neutral" data-consent-override-badge hidden>Override</span><label class="ui-switch"><span class="visually-hidden">Share email address</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="email" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="email" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-email"><span>Email</span><input id="consent-email" name="edit_email" data-consent-profile-field="email" type="email" value="alex@example.net" maxlength="2048" data-consent-account-value="alex@example.net"></label></div></div>
+                  </details>
+                  <div class="auth-consent-claim" data-consent-claim="email_verified" data-consent-account-value="false"><span class="auth-consent-claim-copy"><strong>Email verified</strong></span><label class="ui-switch"><span class="visually-hidden">Share email verification status</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="email_verified" data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="auth-consent-fieldset" role="group" aria-label="Postal address" data-consent-scope="address">
+              <details class="auth-consent-scope-details" data-consent-category-disclosure>
+                <summary class="auth-consent-scope"><span class="auth-consent-copy"><strong>Postal address</strong></span><span class="ui-badge ui-state--neutral">Requested</span><label class="ui-switch"><span class="visually-hidden">Select all or none of the requested postal address details</span><input class="ui-switch-input auth-consent-parent-toggle" type="checkbox" role="checkbox" data-consent-parent checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                <div class="auth-consent-claims auth-consent-claims--compact">
+                  <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Address</strong></span><label class="ui-switch"><span class="visually-hidden">Share postal address</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="address" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="address" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-fields"><div class="auth-profile-field"><label for="consent-address-formatted"><span>Formatted</span><textarea id="consent-address-formatted" name="address_formatted" data-consent-profile-field="address.formatted" rows="2" maxlength="2048" data-consent-account-value=""></textarea></label></div><div class="auth-profile-field"><label for="consent-street-address"><span>Street address</span><input id="consent-street-address" name="address_street_address" data-consent-profile-field="address.street_address" value="" maxlength="2048" data-consent-account-value=""></label></div><div class="auth-profile-field"><label for="consent-locality"><span>City / locality</span><input id="consent-locality" name="address_locality" data-consent-profile-field="address.locality" value="Shibuya" maxlength="2048" data-consent-account-value="Shibuya"></label></div><div class="auth-profile-field"><label for="consent-region"><span>Region</span><input id="consent-region" name="address_region" data-consent-profile-field="address.region" value="Tokyo" maxlength="2048" data-consent-account-value="Tokyo"></label></div><div class="auth-profile-field"><label for="consent-postal-code"><span>Postal code</span><input id="consent-postal-code" name="address_postal_code" data-consent-profile-field="address.postal_code" value="" maxlength="2048" data-consent-account-value=""></label></div><div class="auth-profile-field"><label for="consent-country"><span>Country</span><input id="consent-country" name="address_country" data-consent-profile-field="address.country" value="Japan" maxlength="2048" data-consent-account-value="Japan"></label></div></div></div>
+                  </details>
+                </div>
+              </details>
+            </div>
+
+            <div class="auth-consent-fieldset" role="group" aria-label="Phone number" data-consent-scope="phone">
+              <details class="auth-consent-scope-details" data-consent-category-disclosure>
+                <summary class="auth-consent-scope"><span class="auth-consent-copy"><strong>Phone number</strong></span><span class="ui-badge ui-state--neutral">Requested</span><label class="ui-switch"><span class="visually-hidden">Select all or none of the requested phone details</span><input class="ui-switch-input auth-consent-parent-toggle" type="checkbox" role="checkbox" data-consent-parent checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                <div class="auth-consent-claims auth-consent-claims--compact">
+                  <details class="auth-consent-claim-item" data-consent-disclosure>
+                    <summary class="auth-consent-claim"><span class="auth-consent-claim-copy"><strong>Phone</strong></span><label class="ui-switch"><span class="visually-hidden">Share phone number</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="phone_number" data-consent-state-toggle data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></summary>
+                    <input type="hidden" name="consent_claims" value="phone_number" data-consent-hidden disabled>
+                    <div class="auth-consent-claim-editor-content"><div class="auth-profile-field"><label for="consent-phone-number"><span>Phone number</span><input id="consent-phone-number" name="edit_phone_number" data-consent-profile-field="phone_number" type="tel" value="" maxlength="2048" data-consent-account-value=""></label></div></div>
+                  </details>
+                  <div class="auth-consent-claim" data-consent-claim="phone_number_verified" data-consent-account-value="false"><span class="auth-consent-claim-copy"><strong>Phone number verified</strong></span><label class="ui-switch"><span class="visually-hidden">Share phone verification status</span><input class="ui-switch-input" type="checkbox" role="switch" name="consent_claims" value="phone_number_verified" data-consent-item-toggle data-consent-parent-item-toggle checked><span class="ui-switch-track" aria-hidden="true"></span></label></div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="ui-panel ui-panel--spacious auth-consent-permissions layout-stack gap-1 min-w-0" aria-labelledby="shared-heading">
+            <div class="auth-consent-section-heading"><h2 class="ui-panel-title" id="shared-heading">Shared information</h2><p>The app receives these values if you allow access.</p></div>
+            <div class="auth-consent-summary" data-consent-summary aria-live="polite"></div>
+            <noscript><p class="ui-description">JavaScript is required to preview the selected values.</p></noscript>
+          </section>
+          <div class="ui-inline-group auth-action-group"><button class="ui-button-primary" type="button">Allow selected access</button><button class="ui-button-secondary" type="button">Deny access</button></div>
+        </form>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
-        <rect x="60" y="60" width="120" height="120"/>
-        <rect x="332" y="60" width="120" height="120"/>
-        <rect x="60" y="196" width="120" height="120"/>
-        <rect x="196" y="196" width="120" height="120"/>
-        <rect x="196" y="332" width="120" height="120"/>
-        <rect x="332" y="332" width="120" height="120"/></g><g fill="none" stroke="currentColor" stroke-width="12">
-        <rect x="202" y="66" width="108" height="108"/>
-        <rect x="338" y="202" width="108" height="108"/>
-        <rect x="66" y="338" width="108" height="108"/></g></svg>
-        <p>371tti.net
-        </p>
-        <h2>One account for your services
-        </h2>
-        <p>Sign in to continue securely to the service you requested.
-        </p>
+      <aside id="auth-brand" tabindex="-1" class="auth-brand auth-consent-brand area-sidebar" aria-label="371tti.net identity">
+        <svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="60" y="60" width="120" height="120"/><rect x="332" y="60" width="120" height="120"/><rect x="60" y="196" width="120" height="120"/><rect x="196" y="196" width="120" height="120"/><rect x="196" y="332" width="120" height="120"/><rect x="332" y="332" width="120" height="120"/></g><g fill="none" stroke="currentColor" stroke-width="12"><rect x="202" y="66" width="108" height="108"/><rect x="338" y="202" width="108" height="108"/><rect x="66" y="338" width="108" height="108"/></g></svg>
+        <p>371tti.net</p><h2>One account for your services</h2><a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a><p>Sign in to continue securely to the service you requested.</p>
       </aside>
     </div>
+    <script src="avatar-crop.js" defer></script>
+    <script src="consent-summary.js" defer></script>
   </body>
 </html>

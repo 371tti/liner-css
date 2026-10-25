@@ -12,38 +12,35 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-dashboard">
-    <div class="ui-app-shell auth-app-shell">
-      <aside class="ui-sidebar auth-app-sidebar"><a class="ui-brand auth-app-brand" href="index.html">
+    <div class="ui-app-shell auth-app-shell auth-app-shell--mobile-panels">
+      <aside id="auth-sidebar" tabindex="-1" class="ui-sidebar auth-app-sidebar">
+        <a class="ui-brand" href="index.html#auth-main">
         <img class="auth-brand-mark-small" src="favicon/favicon-32.png" alt=""><span class="ui-brand-name">371tti.net<small class="ui-brand-caption">Account center</small></span></a>
-        <div class="ui-workspace-switcher auth-workspace-switcher"><span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span><span class="ui-truncate">alex</span>
+        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html#auth-main">Overview</a><a class="ui-nav-link" href="accounts.html#auth-main">Accounts</a><a class="ui-nav-link" href="profile.html#auth-main">Profile</a><a class="ui-nav-link" href="connected-apps.html#auth-main">Connected apps</a><a class="ui-nav-link" href="security.html#auth-main" aria-current="page">Security</a><a class="ui-nav-link" href="sessions.html#auth-main">Sessions</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html#auth-main">Access &amp; invitations</a><a class="ui-nav-link" href="users.html#auth-main">Users</a><a class="ui-nav-link" href="admin-apps.html#auth-main">Applications</a><a class="ui-nav-link" href="audit.html#auth-main">Audit log</a></nav>
+        <div class="auth-dashboard-user"><span class="auth-dashboard-user-identity ui-inline-group"><span class="ui-avatar ui-avatar--small ui-avatar-blue" aria-hidden="true">A</span><strong>alex</strong></span>
+          <button class="ui-button-secondary" type="button">Sign out
+          </button>
         </div>
-        <nav class="ui-sidebar-nav" aria-label="Account navigation"><span class="ui-nav-caption">Account</span><a class="ui-nav-link" href="dashboard.html">Overview</a><a class="ui-nav-link" href="security.html" aria-current="page">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><span class="ui-nav-caption">Administration</span><a class="ui-nav-link" href="admin.html">Users &amp; invitations</a><a class="ui-nav-link" href="audit.html">Audit log</a>
-        </nav><a class="ui-profile-menu auth-profile-menu" href="accounts.html"><span class="ui-avatar ui-avatar-purple" aria-hidden="true">A</span><span class="ui-profile-details">alex<small>Signed in</small></span></a>
-      </aside>
-      <main class="ui-app-main auth-app-main">
-        <header class="ui-topbar auth-app-topbar">
-          <div>
-            <p class="auth-eyebrow">Account center
+      </aside><main id="auth-main" tabindex="-1" class="ui-app-main auth-app-main min-w-0">
+        <header class="ui-topbar auth-app-topbar"><a class="ui-icon-button auth-mobile-back-link" href="#auth-sidebar" aria-label="Back to account navigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg></a><div>
+            <p class="ui-eyebrow">Account center
             </p>
             <h1>Security settings
             </h1>
           </div>
-          <div class="auth-dashboard-user"><strong>alex</strong>
-            <button type="button">Sign out
-            </button>
-          </div>
+
         </header>
         <section class="ui-content-stack--wide auth-app-content">
-          <p class="auth-page-intro">Choose how you sign in and keep access to your account.
+          <p class="ui-description">Choose how you sign in and keep access to your account.
           </p>
-          <section class="ui-panel auth-settings-panel">
-            <p class="auth-eyebrow">PASSWORD
+          <section class="ui-panel ui-panel--spacious auth-settings-panel">
+            <p class="ui-eyebrow">PASSWORD
             </p>
             <h2>Change password
             </h2>
             <p role="status">For this preview, password changes are disabled.
             </p>
-            <form>
+            <form class="layout-stack gap-1 min-w-0">
               <label>Current password
                 <input type="password" autocomplete="current-password" placeholder="Current password">
               </label>
@@ -52,73 +49,69 @@
               </label>
               <p>Use a long, unique password. Common and predictable choices are rejected.
               </p>
-              <button type="button">Change password and sign out everywhere
+              <button class="ui-button-danger" type="button">Change password and sign out everywhere
               </button>
             </form>
           </section>
-          <section class="ui-panel auth-settings-panel">
-            <p class="auth-eyebrow">PASSWORDLESS SIGN-IN
+          <section class="ui-panel ui-panel--spacious auth-settings-panel">
+            <p class="ui-eyebrow">PASSWORDLESS SIGN-IN
             </p>
             <h2>Passkeys
             </h2>
-            <p>2 passkeys registered. Add another to sign in with a device.
+            <p>2 passkeys registered. Use either device to sign in without a password.
             </p>
-            <ul>
-              <li>MacBook Pro · Added 12 Sep 2026
-                <button type="button">Remove
-                </button>
+            <ul class="auth-passkey-list" aria-label="Registered passkeys">
+              <li class="ui-heading-row auth-passkey-item">
+                <div><strong>MacBook Pro</strong><p>Added <time datetime="2026-09-12">12 Sep 2026</time></p></div>
+                <button class="ui-button-danger" type="button" aria-label="Remove the MacBook Pro passkey">Remove</button>
               </li>
-              <li>Pixel phone · Added 3 Aug 2026
-                <button type="button">Remove
-                </button>
+              <li class="ui-heading-row auth-passkey-item">
+                <div><strong>Pixel phone</strong><p>Added <time datetime="2026-08-03">3 Aug 2026</time></p></div>
+                <button class="ui-button-danger" type="button" aria-label="Remove the Pixel phone passkey">Remove</button>
               </li>
             </ul>
-            <button type="button">Register a passkey
+            <button class="ui-button-primary" type="button">Register a passkey
             </button>
           </section>
-          <section class="ui-panel auth-settings-panel">
-            <p class="auth-eyebrow">TWO-STEP VERIFICATION
+          <section class="ui-panel ui-panel--spacious auth-settings-panel">
+            <p class="ui-eyebrow">TWO-STEP VERIFICATION
             </p>
             <h2>Authenticator app
             </h2>
             <p>Authenticator app: enabled
             </p>
-            <form>
+            <form class="layout-stack gap-1 min-w-0">
               <label>Current authenticator code
                 <input inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
               </label>
-              <button type="button">Remove authenticator
+              <button class="ui-button-danger" type="button">Remove authenticator
               </button>
             </form>
           </section>
-          <section class="ui-panel auth-settings-panel">
-            <p class="auth-eyebrow">ACCOUNT RECOVERY
+          <section class="ui-panel ui-panel--spacious auth-settings-panel">
+            <p class="ui-eyebrow">ACCOUNT RECOVERY
             </p>
             <h2>Recovery keys
             </h2>
             <p>7 unused recovery keys remain. Generating a new set replaces every existing key.
             </p>
-            <button type="button">Generate 10 new recovery keys
+            <button class="ui-button-danger" type="button">Generate 10 new recovery keys
             </button>
           </section>
-          <section class="ui-panel auth-settings-panel">
-            <p class="auth-eyebrow">CONNECTED ACCOUNTS
+          <section class="ui-panel ui-panel--spacious auth-settings-panel">
+            <p class="ui-eyebrow">CONNECTED ACCOUNTS
             </p>
             <h2>External sign-in
             </h2>
             <p>GitHub account: linked.
             </p>
-            <button type="button">Unlink GitHub account
+            <button class="ui-button-danger" type="button">Unlink GitHub account
             </button>
             <p>Review <a href="sessions.html">sessions and devices</a>.
             </p>
           </section>
         </section>
-        <footer class="auth-app-footer">Manage your account and sign-in methods in one place.
-        </footer>
       </main>
-      <nav class="ui-mobile-nav auth-mobile-nav" aria-label="Account navigation"> <a class="ui-nav-link" href="dashboard.html">Home</a><a class="ui-nav-link" href="security.html">Security</a><a class="ui-nav-link" href="sessions.html">Sessions</a><a class="ui-nav-link" href="accounts.html">Accounts</a><a class="ui-nav-link" href="admin.html">Admin</a><a class="ui-nav-link" href="audit.html">Audit</a>
-      </nav>
     </div>
   </body>
 </html>

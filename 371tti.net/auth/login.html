@@ -12,44 +12,39 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Sign in
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <h1 class="ui-display-title">Sign in
         </h1>
-        <div class="auth-login">
-          <p class="auth-page-intro">Use your 371tti.net account to sign in to this service. Your account and sign-in methods are managed by Auth.
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <div class="layout-stack gap-1 min-w-0 m-0">
+          <p class="ui-description">Use your 371tti.net account to continue.
           </p>
-          <section class="ui-panel auth-login-panel">
-            <form>
-              <div class="auth-login-heading">
-                <p class="auth-eyebrow">PASSWORD SIGN-IN
-                </p>
-                <h2>Your 371tti.net account
-                </h2>
+          <section class="ui-panel ui-panel--spacious auth-login-panel">
+            <form class="layout-stack min-w-0">
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <label for="login-username">Username</label>
+                <input id="login-username" name="username" autocomplete="username">
               </div>
-              <label>Username
-                <input name="username" autocomplete="username" placeholder="Username">
-              </label>
-              <label>Password
-                <input type="password" name="password" autocomplete="current-password" placeholder="Password">
-              </label>
-              <button type="button">Sign in with password
+              <div class="layout-stack gap-half min-w-0 m-0">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" name="password" autocomplete="current-password">
+              </div>
+              <a class="ui-more-link" href="recover.html">Forgot your password?</a>
+              <button class="ui-button-primary ui-button--large" type="button">Sign in
               </button>
-              <p class="auth-eyebrow">OR USE A PASSKEY
-              </p>
-              <button type="button">Continue with a passkey
-              </button>
+              <div class="ui-divided-section">
+                <p class="ui-helper-label">Other ways to sign in</p>
+                <button class="ui-button-secondary" type="button">Continue with a passkey</button>
+                <a class="ui-button ui-button-secondary w-100" href="#">Continue with GitHub</a>
+              </div>
             </form>
           </section>
-          <section class="auth-login-alternatives" aria-label="Other sign-in methods">
-            <p class="auth-eyebrow">OR CONTINUE WITH A PROVIDER
-            </p><a class="ui-button auth-provider-button" href="#">Continue with GitHub</a>
-          </section>
-          <nav class="auth-login-help" aria-label="Sign-in help"><a href="recover.html">Forgot your password?</a><a href="register.html">Have an invitation?</a><a href="choose-accounts.html">Choose another signed-in account</a>
+          <nav class="auth-login-help ui-inline-group" aria-label="Sign-in help"><a href="register.html">Have an invitation?</a><a href="choose-accounts.html">Choose another signed-in account</a>
           </nav>
         </div>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
         <rect x="60" y="60" width="120" height="120"/>
         <rect x="332" y="60" width="120" height="120"/>
         <rect x="60" y="196" width="120" height="120"/>
@@ -63,6 +58,7 @@
         </p>
         <h2>One account for your services
         </h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
         <p>Sign in to continue securely to the service you requested.
         </p>
       </aside>

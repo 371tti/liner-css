@@ -12,26 +12,33 @@
     <link rel="stylesheet" href="auth.css">
   </head>
   <body class="auth-public-page">
-    <div class="auth-layout">
-      <main class="auth-content">
-        <h1>Continue to Example Dashboard
+    <div class="auth-layout auth-layout--mobile-panels layout-sidebar-left min-h-screen">
+      <main id="auth-main" tabindex="-1" class="auth-content layout-stack gap-1 min-w-0 area-main">
+        <h1 class="ui-display-title">Continue to Example Dashboard
         </h1>
-        <p>Continue as <strong>alex</strong>?
+        <a class="ui-button-secondary auth-mobile-brand-link" href="#auth-brand">About 371tti.net</a>
+        <p class="ui-description">Choose an account to continue.
         </p>
-        <form>
-          <button type="button">Continue as this account
-          </button>
-          <button type="button">Sign in with another account
-          </button>
-        </form>
-        <section class="ui-panel auth-account-list">
-          <h2>Other signed-in accounts
-          </h2>
-          <button type="button">Continue as design-team
-          </button>
-        </section>
+        <ul class="ui-task-list min-w-0" aria-label="Accounts available to continue">
+          <li class="min-w-0"><article class="ui-panel ui-panel--spacious auth-account-choice auth-account-card--active">
+            <div class="auth-account-choice-identity">
+              <span class="ui-avatar ui-avatar--square ui-avatar-blue" aria-hidden="true">A</span>
+              <div><h2 class="ui-heading-title">alex</h2><p class="ui-helper-label">Current account</p></div>
+            </div>
+            <button class="ui-button-primary" type="button">Continue as alex</button>
+          </article></li>
+          <li class="min-w-0"><article class="ui-panel ui-panel--spacious auth-account-choice">
+            <div class="auth-account-choice-identity">
+              <span class="ui-avatar ui-avatar--square ui-avatar-purple" aria-hidden="true">D</span>
+              <div><h2 class="ui-heading-title">design-team</h2><p class="ui-helper-label">Saved account</p></div>
+            </div>
+            <button class="ui-button-secondary" type="button">Continue as design-team</button>
+          </article></li>
+        </ul>
+        <p class="auth-flow-link"><a href="login.html">Use another account</a>
+        </p>
       </main>
-      <aside class="auth-brand" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
+      <aside id="auth-brand" tabindex="-1" class="auth-brand area-sidebar" aria-label="371tti.net identity"><svg class="auth-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor">
         <rect x="60" y="60" width="120" height="120"/>
         <rect x="332" y="60" width="120" height="120"/>
         <rect x="60" y="196" width="120" height="120"/>
@@ -45,6 +52,7 @@
         </p>
         <h2>One account for your services
         </h2>
+        <a class="ui-button-primary ui-button--large auth-mobile-main-link" href="#auth-main" aria-label="Continue to main content">Continue</a>
         <p>Sign in to continue securely to the service you requested.
         </p>
       </aside>
