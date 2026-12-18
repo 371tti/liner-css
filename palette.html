@@ -91,26 +91,32 @@
 
         <section class="layout-section" aria-labelledby="fills">
             <h2 class="ui-rule-title" id="fills">塗りつぶし</h2>
-            <div class="grid-3">
+            <div class="layout-switcher">
                 <div class="layout-stack m-0 gap-half">
                     <div class="ui-fill py-2" style="--ui-fill: var(--color-blue-1)"></div>
                     <strong>単色</strong>
-                    <span class="ui-note">.ui-fill</span>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-fill"
+  style="--ui-fill: var(--color-blue-1)"&gt;
+  …
+&lt;/div&gt;</code></pre>
                 </div>
                 <div class="layout-stack m-0 gap-half">
                     <div class="ui-fill ui-fill--tint py-2" style="--ui-fill: var(--color-blue-1)"></div>
-                    <strong>半透明（<span id="tint"></span>）</strong>
-                    <span class="ui-note">.ui-fill.ui-fill--tint</span>
+                    <strong>半透明（<span id="tint">20%</span>）</strong>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-fill ui-fill--tint"
+  style="--ui-fill: var(--color-blue-1)"&gt;
+  …
+&lt;/div&gt;</code></pre>
                 </div>
                 <div class="layout-stack m-0 gap-half">
                     <div class="ui-fill ui-hatch py-2" style="--ui-hatch-color: var(--color-blue-1)"></div>
                     <strong>斜線</strong>
-                    <span class="ui-note">.ui-hatch</span>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-hatch"
+  style="--ui-hatch-color: var(--color-blue-1)"&gt;
+  …
+&lt;/div&gt;</code></pre>
                 </div>
             </div>
-            <pre class="ui-code"><code>&lt;div class="ui-fill" style="--ui-fill: var(--color-blue-1)"&gt;…&lt;/div&gt;
-&lt;div class="ui-fill ui-fill--tint" style="--ui-fill: var(--color-blue-1)"&gt;…&lt;/div&gt;
-&lt;div class="ui-hatch" style="--ui-hatch-color: var(--color-blue-1)"&gt;…&lt;/div&gt;</code></pre>
         </section>
 
         <section class="layout-section" aria-labelledby="patches">
@@ -135,15 +141,15 @@
                 </div>
                 <div class="grid-3 tablet-grid-3 m-0">
                     <div>
-                        <label class="ui-heading-row" for="angle">角度 <output for="angle">45°</output></label>
+                        <div class="ui-heading-row"><label for="angle">角度</label><output for="angle">45°</output></div>
                         <input type="range" id="angle" name="angle" min="0" max="180" value="45" />
                     </div>
                     <div>
-                        <label class="ui-heading-row" for="thickness">太さ <output for="thickness">1px</output></label>
+                        <div class="ui-heading-row"><label for="thickness">太さ</label><output for="thickness">1px</output></div>
                         <input type="range" id="thickness" name="thickness" min="1" max="12" value="1" />
                     </div>
                     <div>
-                        <label class="ui-heading-row" for="gap">間隔 <output for="gap">7px</output></label>
+                        <div class="ui-heading-row"><label for="gap">間隔</label><output for="gap">7px</output></div>
                         <input type="range" id="gap" name="gap" min="1" max="32" value="7" />
                     </div>
                 </div>

@@ -56,7 +56,7 @@ function renderHatch() {
     for (const range of hatch.querySelectorAll('input[type="range"]')) {
         const progress = (range.value - range.min) / (range.max - range.min);
         range.style.setProperty("--range-progress", progress * 100 + "%");
-        range.labels[0].querySelector("output").value = range.value + (range === fields.angle ? "°" : "px");
+        hatch.querySelector(`output[for="${range.id}"]`).value = range.value + (range === fields.angle ? "°" : "px");
     }
 
     const base = colors.get(fields.surface.value) ?? "transparent";
