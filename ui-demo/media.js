@@ -42,7 +42,7 @@
     const renderCards = () => {
         const container = document.querySelector("[data-track-cards]");
         if (!container) return;
-        container.innerHTML = tracks.slice(0, 4).map((track) =>
+        container.innerHTML = tracks.slice(1).map((track) =>
             '<button class="ui-music-card" type="button" data-play-track="' + track.id + '">' +
             '<span class="ui-album-art ui-album-art--' + track.art + '" aria-hidden="true"></span>' +
             '<span class="ui-music-card-copy"><strong>' + track.title + '</strong><span>' + track.artist + '</span></span>' +
@@ -143,8 +143,7 @@
             if (link.dataset.mediaView === navView) link.setAttribute("aria-current", "page");
             else link.removeAttribute("aria-current");
         });
-        const heading = document.querySelector("[data-media-heading]");
-        if (heading) heading.textContent = viewTitles[view];
+        document.querySelector(".layout-viewport").scrollTop = 0;
         window.history.replaceState(null, "", "#media-" + view);
         if (view === "search") document.querySelector("#music-search")?.focus({ preventScroll: true });
     };
@@ -219,6 +218,7 @@
         render();
     });
 
+    document.querySelector(".ui-music-search").onsubmit = event => event.preventDefault();
     document.querySelector("#music-search")?.addEventListener("input", renderLists);
     document.querySelectorAll('input[type="range"]').forEach((slider) => {
         updateRangeProgress(slider);

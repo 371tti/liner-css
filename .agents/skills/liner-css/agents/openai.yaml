@@ -1,0 +1,4 @@
+interface:
+  display_name: "Liner CSS"
+  short_description: "既存の設計規則に沿って、情報のまとまりと余白を整え、共通 CSS を簡潔に保ちます"
+  default_prompt: "$liner-css を使って、既存の配色と書体を保ちながら、情報の階層と余白を見直してください。"

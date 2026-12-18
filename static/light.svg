@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#202e40"/><stop offset=".32" stop-color="#4b5f79"/><stop offset=".7" stop-color="#20304a"/><stop offset="1" stop-color="#182131"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="330" fill="#9eb1bf"/>
+  <ellipse cx="240" cy="272" rx="137" ry="14" fill="#465b76" opacity=".35"/>
+  <path d="M161 265q-8 11 20 12h88q28-6 13-17" fill="#172330"/>
+  <ellipse cx="222" cy="263" rx="63" ry="11" fill="url(#metal)"/>
+  <path d="M222 262L272 155 188 65" stroke="#223143" stroke-width="12" stroke-linejoin="round" fill="none"/>
+  <path d="M219 259L268 156 185 64" stroke="#60708b" stroke-width="2" fill="none"/>
+  <circle cx="272" cy="155" r="12" fill="url(#metal)"/><circle cx="272" cy="155" r="4" fill="#c7b58c"/>
+  <g transform="rotate(24 174 98)">
+    <rect x="157" y="46" width="34" height="43" rx="6" fill="url(#metal)"/>
+    <path d="M105 131a69 62 0 0 1 138 0z" fill="url(#metal)"/>
+    <ellipse cx="174" cy="131" rx="69" ry="10" fill="#feeab6" stroke="#19293d" stroke-width="3"/>
+    <path d="M155 132a19 17 0 0 0 38 0" fill="#fff9dd"/>
+  </g>
+  <path d="M278 265q50-1 63 14t79-3" fill="none" stroke="#293241" stroke-width="3"/>
+</svg>

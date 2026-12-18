@@ -1,5 +1,7 @@
 # Liner CSS
 
+[デザイン規則](DESIGN_RULES.md) と [余白の実例](layout.html#spacing) に、情報のまとめ方とクラスの選び方を載せています。Codex ではこのリポジトリの [`$liner-css`](.agents/skills/liner-css/SKILL.md) を使えます。
+
 ## CSS の編集と最適化
 
 - 編集用のCSSは `css/edit/` にあります。通常の変更はここで行います。
@@ -18,6 +20,12 @@ cargo install lightningcss --version 1.0.0-alpha.72 --features cli --locked
 lightningcss --minify css/edit/style.css --output-file css/optimized/style.css
 lightningcss --minify css/edit/layout.css --output-file css/optimized/layout.css
 lightningcss --minify css/edit/ui.css --output-file css/optimized/ui.css
+```
+
+ルートの `style.css` は、同じ階層の `static/` を参照する単体配布用です。基本スタイルを更新したら、最適化後に次のコマンドで同期します。
+
+```powershell
+(Get-Content -Raw css/optimized/style.css).Replace('../../static/', 'static/') | Set-Content -Encoding utf8 -NoNewline style.css
 ```
 
 ### GitHub Pages

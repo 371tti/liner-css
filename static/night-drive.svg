@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#161733"/><stop offset=".43" stop-color="#685184"/><stop offset=".7" stop-color="#e68680"/><stop offset="1" stop-color="#232347"/>
+    </linearGradient>
+    <pattern id="lines" width="1" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1" stroke="#ac557d" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#dusk)"/>
+  <circle cx="223" cy="201" r="92" fill="#ffc491"/>
+  <circle cx="223" cy="201" r="92" fill="url(#lines)"/>
+  <path fill="#714475" d="M0 220l69-70 60 67 30-24 57 50 88-53 26 10 70-77v277H0z"/>
+  <path fill="#3b3059" d="M0 130l62 72 28-6 50 38 76 19 63-15 121-70v232H0z"/>
+  <path fill="#14172d" d="M0 200l47 14 84 37 72 10 57-7 52-15 88-50v211H0z"/>
+  <path d="M223 260C137 280 346 287 214 316S112 400 112 400" fill="none" stroke="#d77792" stroke-width="3"/>
+  <path d="M223 260C137 280 362 286 253 321S188 400 188 400" fill="none" stroke="#ffad7f" stroke-width="2"/>
+  <g fill="#f9c79d">
+    <circle cx="56" cy="124" r="1.5"/><circle cx="156" cy="85" r="1.5"/><circle cx="305" cy="82" r="1"/><circle cx="260" cy="60" r="1"/><circle cx="68" cy="78" r="1"/>
+  </g>
+  <text x="20" y="37" font-size="17" fill="#fcd6c7" font-family="monospace" letter-spacing="5">AFTER HOURS</text>
+</svg>

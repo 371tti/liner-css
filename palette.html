@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Liner CSS の色見本と、単色・半透明・斜線の背景を指定する CSS。" />
+    <title>カラーと塗りつぶし — Liner CSS</title>
+    <link rel="icon" href="static/liner.svg" />
+    <link rel="stylesheet" href="css/optimized/style.css" />
+    <link rel="stylesheet" href="css/optimized/layout.css" />
+    <link rel="stylesheet" href="css/optimized/ui.css" />
+    <script src="palette.js" defer></script>
+</head>
+
+<body>
+    <main class="max-w-wide">
+        <h1>カラーと塗りつぶし</h1>
+        <nav aria-label="このページの目次">
+            <a href="#palette">カラーパレット</a>
+            <a href="#fills">塗りつぶし</a>
+            <a href="#patches">斜線パッチ</a>
+        </nav>
+
+        <section class="layout-section py-1" aria-labelledby="palette">
+            <div class="ui-heading-row">
+                <h2 class="ui-heading-title" id="palette">カラーパレット</h2>
+                <p class="ui-note">色を選択して CSS 変数をコピー</p>
+            </div>
+            <p class="ui-note">各色は 0 が暗め、1 が基準、2 が明るめ。背景は bg、文字は text、強調は accent。</p>
+            <div class="layout-switcher">
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-red-0)">red-0</button>
+                    <button style="--ui-fill: var(--color-red-1)">red-1</button>
+                    <button style="--ui-fill: var(--color-red-2)">red-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-orange-0)">orange-0</button>
+                    <button style="--ui-fill: var(--color-orange-1)">orange-1</button>
+                    <button style="--ui-fill: var(--color-orange-2)">orange-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-yellow-0)">yellow-0</button>
+                    <button style="--ui-fill: var(--color-yellow-1)">yellow-1</button>
+                    <button style="--ui-fill: var(--color-yellow-2)">yellow-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-green-0)">green-0</button>
+                    <button style="--ui-fill: var(--color-green-1)">green-1</button>
+                    <button style="--ui-fill: var(--color-green-2)">green-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-cyan-0)">cyan-0</button>
+                    <button style="--ui-fill: var(--color-cyan-1)">cyan-1</button>
+                    <button style="--ui-fill: var(--color-cyan-2)">cyan-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-blue-0)">blue-0</button>
+                    <button style="--ui-fill: var(--color-blue-1)">blue-1</button>
+                    <button style="--ui-fill: var(--color-blue-2)">blue-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-purple-0)">purple-0</button>
+                    <button style="--ui-fill: var(--color-purple-1)">purple-1</button>
+                    <button style="--ui-fill: var(--color-purple-2)">purple-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-pink-0)">pink-0</button>
+                    <button style="--ui-fill: var(--color-pink-1)">pink-1</button>
+                    <button style="--ui-fill: var(--color-pink-2)">pink-2</button>
+                </div>
+            </div>
+            <div class="layout-switcher">
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-bg-0)">bg-0</button>
+                    <button style="--ui-fill: var(--color-bg-1)">bg-1</button>
+                    <button style="--ui-fill: var(--color-bg-2)">bg-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-text-0)">text-0</button>
+                    <button style="--ui-fill: var(--color-text-1)">text-1</button>
+                    <button style="--ui-fill: var(--color-text-2)">text-2</button>
+                </div>
+                <div class="ui-swatches">
+                    <button style="--ui-fill: var(--color-accent-0)">accent-0</button>
+                    <button style="--ui-fill: var(--color-accent-1)">accent-1</button>
+                    <button style="--ui-fill: var(--color-accent-2)">accent-2</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="layout-section" aria-labelledby="fills">
+            <h2 class="ui-rule-title" id="fills">塗りつぶし</h2>
+            <div class="grid-3">
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-fill py-2" style="--ui-fill: var(--color-blue-1)"></div>
+                    <strong>単色</strong>
+                    <span class="ui-note">.ui-fill</span>
+                </div>
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-fill ui-fill--tint py-2" style="--ui-fill: var(--color-blue-1)"></div>
+                    <strong>半透明（<span id="tint"></span>）</strong>
+                    <span class="ui-note">.ui-fill.ui-fill--tint</span>
+                </div>
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-fill ui-hatch py-2" style="--ui-hatch-color: var(--color-blue-1)"></div>
+                    <strong>斜線</strong>
+                    <span class="ui-note">.ui-hatch</span>
+                </div>
+            </div>
+            <pre class="ui-code"><code>&lt;div class="ui-fill" style="--ui-fill: var(--color-blue-1)"&gt;…&lt;/div&gt;
+&lt;div class="ui-fill ui-fill--tint" style="--ui-fill: var(--color-blue-1)"&gt;…&lt;/div&gt;
+&lt;div class="ui-hatch" style="--ui-hatch-color: var(--color-blue-1)"&gt;…&lt;/div&gt;</code></pre>
+        </section>
+
+        <section class="layout-section" aria-labelledby="patches">
+            <h2 class="ui-rule-title" id="patches">斜線パッチ</h2>
+            <div class="ui-fill ui-fill-preview ui-hatch" id="preview" role="img" aria-label="斜線のプレビュー"></div>
+            <form id="hatch" class="layout-stack">
+                <div class="layout-cluster m-0">
+                    <label>線の色
+                        <select name="ink">
+                            <option selected>blue-1</option>
+                        </select>
+                    </label>
+                    <label>下地
+                        <select name="surface">
+                            <option>bg-0</option>
+                            <option selected>bg-1</option>
+                            <option>bg-2</option>
+                            <option value="transparent">透明</option>
+                        </select>
+                    </label>
+                    <label><input type="checkbox" name="cross" /> 交差線</label>
+                </div>
+                <div class="grid-3 tablet-grid-3 m-0">
+                    <div>
+                        <label class="ui-heading-row" for="angle">角度 <output for="angle">45°</output></label>
+                        <input type="range" id="angle" name="angle" min="0" max="180" value="45" />
+                    </div>
+                    <div>
+                        <label class="ui-heading-row" for="thickness">太さ <output for="thickness">1px</output></label>
+                        <input type="range" id="thickness" name="thickness" min="1" max="12" value="1" />
+                    </div>
+                    <div>
+                        <label class="ui-heading-row" for="gap">間隔 <output for="gap">7px</output></label>
+                        <input type="range" id="gap" name="gap" min="1" max="32" value="7" />
+                    </div>
+                </div>
+            </form>
+            <div class="layout-stack gap-half">
+                <div class="ui-heading-row">
+                    <button type="reset" form="hatch">初期値に戻す</button>
+                    <button id="copy-css" type="button">CSS をコピー</button>
+                </div>
+                <pre class="ui-code m-0"><code id="css"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-wide">
+        <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
+    </footer>
+</body>
+
+</html>

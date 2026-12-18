@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330">
+  <defs>
+    <linearGradient id="canvas" x2="1" y2=".3">
+      <stop stop-color="#c8bca3"/><stop offset=".14" stop-color="#f2ead4"/><stop offset=".74" stop-color="#e6dbc0"/><stop offset="1" stop-color="#cabd9f"/>
+    </linearGradient>
+    <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H3M0 0V3" stroke="#625749" stroke-width=".6" opacity=".24"/>
+    </pattern>
+    <path id="bag" d="M101 120l207 1-10 137-17 18-159-1-13-17z"/>
+  </defs>
+  <rect width="420" height="330" fill="#d1b498"/>
+  <path d="M122 275l75-29 105-18 87 23-108 25z" fill="#8a614e" opacity=".38"/>
+  <path d="M159 130C159 30 249 19 253 134" stroke="#9c9076" fill="none" stroke-width="14"/>
+  <use href="#bag" fill="url(#canvas)"/><use href="#bag" fill="url(#weave)"/>
+  <path d="M101 135h206M121 272l3-146m159 146-2-146" stroke="#b6a585" stroke-dasharray="2 2" fill="none"/>
+  <path d="M154 146V99C154 25 250 24 250 99V146" stroke="#9d8b70" stroke-width="17" opacity=".42" fill="none"/>
+  <path d="M151 147V98C151 25 247 24 247 98V147" stroke="#eee3c7" stroke-width="16" fill="none"/>
+  <path d="M146 125l10 18m0-18-10 18m96-18 10 18m0-18-10 18" stroke="#b6a585"/>
+  <path d="M142 173h116v68H142z" fill="url(#canvas)" stroke="#c4b591"/>
+  <path d="M145 177h110v61H145z" fill="url(#weave)" stroke="#b7a889" stroke-dasharray="2 2"/>
+  <rect x="184" y="180" width="32" height="13" fill="#323531"/>
+  <text x="200" y="189" font-size="6" text-anchor="middle" fill="white" font-family="monospace">OBJECTS</text>
+</svg>

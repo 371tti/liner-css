@@ -5,27 +5,30 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Liner CSS - Element Showcase</title>
+    <title>HTML 要素 — Liner CSS</title>
+    <link rel="icon" href="static/liner.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
 </head>
 
 <body>
-    <header>
-        <h1>Liner CSS</h1>
-        <p>HTML Element Showcase</p>
-
-        <nav>
-            <a href="#text">Text</a>
-            <a href="#list">List</a>
-            <a href="#table">Table</a>
-            <a href="#form">Form</a>
-            <a href="#interactive">Interactive</a>
-        </nav>
-    </header>
-
     <main>
+        <hgroup>
+            <h1>HTML 要素</h1>
+            <p>style.css だけを読み込んだ、標準の HTML 要素の表示例です。</p>
+        </hgroup>
+        <nav aria-label="このページの目次">
+            <a href="#heading">見出し</a>
+            <a href="#text">テキスト</a>
+            <a href="#list">リスト</a>
+            <a href="#table">表</a>
+            <a href="#form">フォーム</a>
+            <a href="#interactive">操作</a>
+            <a href="#media">メディア</a>
+            <a href="#semantic">構造</a>
+        </nav>
+
         <section id="heading">
-            <h2>Headings</h2>
+            <h2>見出し</h2>
 
             <h1>Heading 1</h1>
             <h2>Heading 2</h2>
@@ -41,7 +44,7 @@
         </section>
 
         <section id="text">
-            <h2>Text</h2>
+            <h2>テキスト</h2>
 
             <p>通常の段落テキストです。</p>
             <p>
@@ -129,7 +132,7 @@
         </section>
 
         <section id="list">
-            <h2>Lists</h2>
+            <h2>リスト</h2>
 
             <h3>Unordered List</h3>
             <ul>
@@ -168,7 +171,7 @@
         </section>
 
         <section id="table">
-            <h2>Tables</h2>
+            <h2>表</h2>
 
             <table>
                 <caption>Sample Table</caption>
@@ -205,7 +208,7 @@
         </section>
 
         <section id="form">
-            <h2>Forms</h2>
+            <h2>フォーム</h2>
 
             <form action="#" method="get">
                 <fieldset>
@@ -382,7 +385,7 @@
         </section>
 
         <section id="interactive">
-            <h2>Interactive Elements</h2>
+            <h2>操作</h2>
 
             <details>
                 <summary>Details Summary</summary>
@@ -401,26 +404,26 @@
         </section>
 
         <section id="media">
-            <h2>Media</h2>
+            <h2>メディア</h2>
 
             <figure>
                 <img
-                    src="https://placehold.co/320x180"
-                    alt="Placeholder image"
+                    src="static/layers.svg"
+                    alt="Liner CSS の3層構造"
                     width="320"
                     height="180"
                 />
-                <figcaption>Figure caption</figcaption>
+                <figcaption>基本スタイル、レイアウト、UI 部品の重なり</figcaption>
             </figure>
 
             <picture>
                 <source
                     media="(min-width: 800px)"
-                    srcset="https://placehold.co/480x240"
+                    srcset="static/layers.svg"
                 />
                 <img
-                    src="https://placehold.co/240x120"
-                    alt="Responsive picture"
+                    src="static/liner.svg" width="240"
+                    alt="Liner CSS"
                 />
             </picture>
 
@@ -453,13 +456,13 @@
         </section>
 
         <section id="semantic">
-            <h2>Semantic Layout</h2>
+            <h2>文書構造</h2>
 
             <article>
-                <header>
+                <hgroup>
                     <h3>Article Title</h3>
                     <p>Article metadata</p>
-                </header>
+                </hgroup>
 
                 <p>Article content</p>
 
@@ -483,7 +486,7 @@
     </main>
 
     <footer>
-        <p>© 2026 Liner CSS</p>
+        <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
     </footer>
 </body>
 

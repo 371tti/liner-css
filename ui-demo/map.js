@@ -32,10 +32,10 @@
     const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
 
     const applyTransform = () => {
-        const worldWidth = window.innerWidth * zoom;
-        const worldHeight = window.innerHeight * zoom;
-        const limitX = Math.max(0, (worldWidth - window.innerWidth) / 2);
-        const limitY = Math.max(0, (worldHeight - window.innerHeight) / 2);
+        const worldWidth = viewport.clientWidth * zoom;
+        const worldHeight = viewport.clientHeight * zoom;
+        const limitX = Math.max(0, (worldWidth - viewport.clientWidth) / 2);
+        const limitY = Math.max(0, (worldHeight - viewport.clientHeight) / 2);
         panX = clamp(panX, -limitX, limitX);
         panY = clamp(panY, -limitY, limitY);
         world.style.setProperty("--map-pan-x", panX + "px");
@@ -55,6 +55,10 @@
     const selectPlace = (place) => {
         if (!place) return;
         selected = place;
+        const pin = world.querySelector('[data-map-place="' + place.id + '"]');
+        panX = (viewport.clientWidth / 2 - pin.offsetLeft) * zoom;
+        panY = (viewport.clientHeight / 2 - pin.offsetTop) * zoom;
+        applyTransform();
         document.querySelector("[data-map-title]").textContent = place.name;
         document.querySelector("[data-map-category]").textContent = place.category;
         document.querySelector("[data-map-meta]").textContent = place.meta;
@@ -62,6 +66,7 @@
         document.querySelector("[data-map-save]").setAttribute("aria-pressed", String(saved.has(place.id)));
         document.querySelectorAll("[data-map-place]").forEach((marker) => {
             marker.dataset.selected = String(marker.dataset.mapPlace === place.id);
+            marker.setAttribute("aria-pressed", marker.dataset.selected);
         });
         document.querySelectorAll("[data-map-route-path]").forEach((path) => {
             path.setAttribute("d", routePaths[place.id]);
@@ -94,7 +99,7 @@
     };
 
     const setZoom = (nextZoom) => {
-        zoom = clamp(nextZoom, 0.85, 2.4);
+        zoom = clamp(nextZoom, 1, 2.4);
         applyTransform();
     };
 
@@ -134,7 +139,7 @@
     document.querySelector("[data-map-route]").addEventListener("click", (event) => {
         const active = app.classList.toggle("has-route");
         event.currentTarget.textContent = active ? "ルートを隠す" : "ルートを表示";
-        showToast(active ? "徒歩ルート · 約8分" : "ルートを非表示にしました");
+        showToast(active ? selected.meta.split(" · ").pop() : "ルートを非表示にしました");
     });
 
     document.querySelector("[data-map-save]").addEventListener("click", (event) => {
