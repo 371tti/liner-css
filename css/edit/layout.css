@@ -662,117 +662,32 @@
     .mobile-p-0 { padding: 0; }
 }
 
-/* A persistent command bar with one independent scrolling area. */
-.layout-workspace {
-    --gutter: clamp(1.125rem, 4vw, 4rem);
-    --layout-section-gap: clamp(1.75rem, 3vw, 2.5rem);
-    display: grid;
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-    height: 100dvh;
-    overflow: hidden;
-}
-
-.layout-viewport {
-    display: block;
-    width: 100%;
-    overflow: auto;
-    scroll-padding-block: var(--space-group);
-}
-
-.layout-sheet,
-.layout-reader,
-.layout-panes {
-    display: grid;
-    min-height: 100%;
-    margin-inline: auto;
-    font-size: 0.9375rem;
-}
-
-.layout-sheet {
-    width: min(100% - 2 * var(--gutter), var(--content-width-wide));
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: var(--layout-section-gap);
-    padding-block: var(--layout-section-gap) var(--space-section);
-}
-
-.layout-pair, .layout-form-row {
+.layout-form-row {
     display: grid;
     align-items: start;
-    gap: var(--layout-section-gap);
-    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
-}
-
-.layout-form-row {
     grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
     padding-block: var(--space-group);
     border-block-start: var(--border-width) solid var(--color-border);
 }
 
-.layout-reader {
-    max-width: 86rem;
-    grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr);
-}
-
-.layout-panes {
-    grid-template-columns: 13rem minmax(0, 1.2fr) minmax(0, 1fr);
-}
-
-:is(.layout-reader, .layout-panes) > * {
-    padding: var(--space-group);
-    border-inline-end: var(--border-width) solid var(--color-border);
-}
-
-.layout-reader > :last-child {
-    padding: var(--gutter);
-    border: 0;
-}
-
-.layout-panes nav { margin-top: var(--frame-padding); }
-.layout-panes > section > :first-child { display: flex; align-items: center; min-height: 2.5rem; }
-
-.layout-panes > section {
-    grid-template-rows: auto minmax(22rem, 1fr) auto;
-    align-content: stretch;
-}
-
-.layout-panes :is(textarea, iframe) {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-}
-
 @media (max-width: 48em) {
-    .layout-workspace:has(.ui-command nav) {
-        padding-bottom: calc(4rem + env(safe-area-inset-bottom));
-    }
-
-    .layout-pair, .layout-form-row, .layout-panes, .layout-reader {
+    .layout-form-row {
         grid-template-columns: minmax(0, 1fr);
+        gap: var(--frame-padding);
     }
-
-    .layout-form-row { gap: var(--frame-padding); }
-    .layout-panes nav { display: flex; flex-wrap: wrap; }
-    .layout-panes nav button { padding-inline: .375rem; font-size: .75rem; gap: .375rem; }
-    .layout-reference > nav { margin-bottom: var(--space-group); }
-    .layout-reader:not([data-open]) > :last-child,
-    .layout-reader[data-open] > :first-child { display: none; }
 }
 
-@media (min-width: 48.01em) {
-    .layout-reader [data-back] { display: none; }
+/* A scrolling list with a sticky reference pane. */
+.layout-catalog:has(> aside:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: var(--space-section);
+}
 
-    .layout-reference {
-        display: grid;
-        grid-template-columns: 11rem minmax(0, 1fr);
-        gap: var(--space-group);
-    }
-
-    .layout-reference > nav {
-        position: sticky;
-        top: var(--space-group);
-        align-self: start;
-        max-height: calc(100dvh - 2 * var(--space-group));
-        overflow: auto;
-    }
+.layout-catalog > aside {
+    position: sticky;
+    top: var(--space-group);
+    align-self: start;
+    max-height: calc(100dvh - 2 * var(--space-group));
+    overflow: auto;
 }

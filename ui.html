@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Liner CSS の UI コンポーネントの表示項目や内容を編集し、HTML をコピーできます。" />
+    <title>UIコンポーネント集 — Liner CSS</title>
+    <link rel="icon" href="static/liner.svg" />
+    <link rel="stylesheet" href="css/optimized/style.css" />
+    <link rel="stylesheet" href="css/optimized/layout.css" />
+    <link rel="stylesheet" href="css/optimized/ui.css" />
+    <script src="copy.js" defer></script>
+    <script src="ui.js" defer></script>
+</head>
+
+<body>
+    <main class="max-w-wide">
+        <h1>UIコンポーネント集</h1>
+        <nav aria-label="このページの目次">
+            <a href="#inputs">入力</a>
+            <a href="#selection">選択</a>
+            <a href="#actions">ボタン</a>
+            <a href="#status">状態表示</a>
+            <a href="#feedback">通知</a>
+            <a href="#link-cards">リンクカード</a>
+            <a href="#panels">パネル</a>
+            <a href="#navigation">ナビゲーション</a>
+        </nav>
+        <div class="ui-heading-row py-1">
+            <span class="ui-note">style.css、layout.css、ui.css の順に読み込みます。</span>
+            <div id="controls" hidden>
+                <div class="layout-cluster m-0 gap-2 mobile-gap-1">
+                    <label class="ui-switch">
+                        <input class="ui-switch-input" type="checkbox" role="switch" id="square" />
+                        <span class="ui-switch-track" aria-hidden="true"></span>
+                        角丸なし
+                    </label>
+                    <label class="ui-switch">
+                        <input class="ui-switch-input" type="checkbox" role="switch" id="show-code" checked />
+                        <span class="ui-switch-track" aria-hidden="true"></span>
+                        編集と HTML
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-catalog">
+            <div>
+                <section class="layout-section" aria-labelledby="inputs">
+                    <h2 class="ui-rule-title" id="inputs">入力</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">枠線付き入力欄</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">表示名</span>
+                                <input type="text" placeholder="山田 花子" maxlength="24">
+                                <small data-optional="補足">24文字以内で入力してください。</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">塗りつぶし入力欄</h3>
+                        <div data-example>
+                            <label class="ui-field ui-field--filled">
+                                <span data-edit="ラベル">メールアドレス</span>
+                                <input type="email" placeholder="name@example.com">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">選択欄</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">公開範囲</span>
+                                <select name="visibility">
+                                    <option>自分のみ</option>
+                                    <option>チーム全員</option>
+                                    <option>リンクを知っている人</option>
+                                    <option>全員に公開</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">複数行の入力欄</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">メモ</span>
+                                <textarea rows="3" placeholder="内容を入力"></textarea>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">入力エラー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">ユーザー名</span>
+                                <input placeholder=" " type="text" value="hana!" pattern="[a-z0-9]+"
+                                    aria-describedby="name-hint">
+                                <small data-edit="入力条件" id="name-hint">半角の小文字と数字で入力してください。</small>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">無効な入力欄</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">組織名</span>
+                                <input placeholder=" " type="text" value="Bluebird Studio" disabled>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">検索バー</h3>
+                        <div data-example>
+                            <div class="ui-search-field">
+                                <img class="ui-search-icon ui-glyph"
+                                    src="static/icons/search.svg" alt="">
+                                <input class="ui-search-input" type="search"
+                                    aria-label="ファイルを検索" placeholder="ファイルを検索">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="selection">
+                    <h2 class="ui-rule-title" id="selection">選択</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">スイッチ</h3>
+                        <div data-example>
+                            <label class="ui-switch">
+                                <input class="ui-switch-input" type="checkbox" role="switch" checked>
+                                <span class="ui-switch-track" aria-hidden="true"></span>
+                                <span data-edit="ラベル">メール通知</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">チェックボックス</h3>
+                        <div data-example>
+                            <label class="ui-choice">
+                                <input type="checkbox" checked>
+                                <span data-edit="ラベル">オフラインでも利用する</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">ラジオボタン</h3>
+                        <div data-example>
+                            <div class="ui-inline-group" role="radiogroup" aria-label="表示形式">
+                                <label class="ui-choice">
+                                    <input type="radio" name="view" checked><span data-edit="選択肢 1">リスト</span>
+                                </label>
+                                <label class="ui-choice">
+                                    <input type="radio" name="view"><span data-edit="選択肢 2">グリッド</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">スライダー</h3>
+                        <div data-example>
+                            <div class="ui-range">
+                                <label data-edit="ラベル" for="volume">音量</label>
+                                <input id="volume" type="range" min="0" max="100" value="60"
+                                    oninput="this.nextElementSibling.value = this.value + '%'">
+                                <output for="volume">60%</output>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="actions">
+                    <h2 class="ui-rule-title" id="actions">ボタン</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">操作ボタン</h3>
+                        <div data-example>
+                            <div class="ui-inline-group">
+                                <button type="button" class="ui-button-primary" data-optional="メイン">保存</button>
+                                <button type="button" class="ui-button-secondary" data-optional="サブ">複製</button>
+                                <button type="button" class="ui-button-quiet" data-optional="テキスト">取消</button>
+                                <button type="button" class="ui-button-danger" data-optional="危険な操作">削除</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">リンクボタン</h3>
+                        <div data-example>
+                            <div class="ui-inline-group">
+                                <a class="ui-button-primary" href="tool.html" data-optional="メイン">ツール集</a>
+                                <a class="ui-button-secondary" href="palette.html" data-optional="サブ">色見本</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="status">
+                    <h2 class="ui-rule-title" id="status">状態表示</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">バッジ</h3>
+                        <div data-example>
+                            <div class="ui-inline-group">
+                                <span class="ui-badge ui-state--success" data-optional="成功">完了</span>
+                                <span class="ui-badge ui-state--warning" data-optional="注意">確認待ち</span>
+                                <span class="ui-badge ui-state--danger" data-optional="エラー">エラー</span>
+                                <span class="ui-badge ui-state--info" data-optional="情報">新着</span>
+                                <span class="ui-badge ui-state--purple" data-optional="紫">レビュー中</span>
+                                <span class="ui-badge ui-state--neutral" data-optional="中立">下書き</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">アバターグループ</h3>
+                        <div data-example>
+                            <div class="ui-avatar-group" role="img" aria-label="葵、花、陸、ほか2名">
+                                <span class="ui-avatar ui-avatar-blue" data-optional="メンバー 1">葵</span>
+                                <span class="ui-avatar ui-avatar-purple" data-optional="メンバー 2">花</span>
+                                <span class="ui-avatar ui-avatar-green" data-optional="メンバー 3">陸</span>
+                                <span class="ui-avatar ui-state--neutral" data-optional="残りの人数">+2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">進捗バー</h3>
+                        <div data-example>
+                            <label>
+                                <span class="ui-value-row">
+                                    <span data-edit="ラベル">アップロード</span>
+                                    <strong>72%</strong>
+                                </span>
+                                <progress class="ui-progress-bar" value="72" max="100">72%</progress>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">件数</h3>
+                        <div data-example>
+                            <div class="ui-inline-group">
+                                <span data-edit="ラベル">未読</span>
+                                <span class="ui-count" data-edit="件数">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="feedback">
+                    <h2 class="ui-rule-title" id="feedback">通知</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">アラート</h3>
+                        <div data-example>
+                            <div class="ui-alert ui-state--warning" role="alert">
+                                <div>
+                                    <strong data-edit="見出し">空き容量が不足しています</strong>
+                                    <p data-optional="説明">不要なファイルを削除してから再試行してください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">トースト</h3>
+                        <div data-example>
+                            <div class="ui-toast ui-state--success" role="status">
+                                <span data-edit="メッセージ">色コードをコピーしました</span>
+                                <a href="palette.html" data-optional="リンク">色見本へ</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="link-cards">
+                    <h2 class="ui-rule-title" id="link-cards">リンクカード</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">枠付き</h3>
+                        <div data-example>
+                            <a class="ui-link-card" href="palette.html">
+                                <strong data-edit="タイトル">カラーと塗りつぶし</strong>
+                                <span data-optional="説明">色見本、半透明、背景エフェクト</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">一覧用</h3>
+                        <div data-example>
+                            <a class="ui-index-link" href="layout.html">
+                                <strong data-edit="タイトル">レイアウト</strong>
+                                <span data-optional="説明">段組み、並べ方、余白</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="panels">
+                    <h2 class="ui-rule-title" id="panels">パネル</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">パネル</h3>
+                        <div data-example>
+                            <div class="ui-panel">
+                                <h3 class="ui-panel-title" data-edit="タイトル">共有設定</h3>
+                                <p class="ui-description" data-optional="説明">チームのメンバーが閲覧できます。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">アコーディオン</h3>
+                        <div data-example>
+                            <details class="ui-panel ui-accordion">
+                                <summary data-edit="見出し">共有範囲を変更するには？</summary>
+                                <p data-edit="本文">共有設定から、閲覧を許可するメンバーを選びます。</p>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">指標カード</h3>
+                        <div data-example>
+                            <div class="ui-stat-card">
+                                <div><span data-edit="項目名">ページビュー</span><span data-optional="期間">今月</span></div>
+                                <strong data-edit="値">24,892</strong>
+                                <div>
+                                    <span class="ui-trend ui-state--success" data-optional="変化率">+8.2%</span>
+                                    <span data-optional="比較対象">前月比</span>
+                                    <svg class="ui-sparkline" viewBox="0 0 88 28" aria-hidden="true">
+                                        <path d="M2 22 14 18 25 20 37 11 49 15 61 8 73 10 86 3"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">タスクカード</h3>
+                        <div data-example>
+                            <article class="ui-task-card">
+                                <div class="ui-inline-group x-between">
+                                    <span class="ui-badge ui-state--info" data-optional="種類">デザイン</span>
+                                    <span class="ui-helper-label" data-optional="番号">WEB-24</span>
+                                </div>
+                                <h3 data-edit="タイトル">注文画面の見直し</h3>
+                                <p data-optional="説明">注文内容と支払い方法を同じ画面で確認できるようにする。</p>
+                                <div class="ui-task-card-meta">
+                                    <span data-optional="担当者">佐藤 葵</span>
+                                    <time data-optional="期限" datetime="2026-12-24">12月24日</time>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="navigation">
+                    <h2 class="ui-rule-title" id="navigation">ナビゲーション</h2>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">パンくずリスト</h3>
+                        <div data-example>
+                            <nav class="ui-breadcrumbs" aria-label="パンくずリスト">
+                                <a href="index.html" data-edit="親ページ">Liner CSS</a>
+                                <span aria-current="page" data-edit="現在のページ">UI コンポーネント集</span>
+                            </nav>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">タブ</h3>
+                        <div data-example>
+                            <nav class="ui-tabs" aria-label="デザイン見本">
+                                <a class="ui-tab" href="ui.html" aria-current="page" data-edit="タブ 1">UI 部品</a>
+                                <a class="ui-tab" href="component.html" data-optional="タブ 2">HTML 要素</a>
+                                <a class="ui-tab" href="layout.html" data-optional="タブ 3">レイアウト</a>
+                            </nav>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">ナビゲーションバー</h3>
+                        <div data-example>
+                            <nav class="ui-nav-bar" aria-label="メインメニュー">
+                                <a href="ui.html" aria-current="page">
+                                    <img class="ui-glyph" src="static/icons/layout-dashboard.svg" alt="" width="22">
+                                    <span data-edit="項目 1">UI 部品</span>
+                                </a>
+                                <a href="layout.html">
+                                    <img class="ui-glyph" src="static/icons/circle-rectangle.svg" alt="" width="22">
+                                    <span data-edit="項目 2">配置</span>
+                                </a>
+                                <a href="#feedback">
+                                    <img class="ui-glyph" src="static/icons/message-2.svg" alt="" width="22">
+                                    <span data-edit="項目 3">通知</span>
+                                    <span class="ui-count ui-state--accent" data-optional="未読件数">3</span>
+                                </a>
+                                <a href="tool.html">
+                                    <img class="ui-glyph" src="static/icons/settings.svg" alt="" width="22">
+                                    <span data-edit="項目 4">ツール</span>
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <aside id="source" aria-label="選択した部品の編集と HTML" hidden></aside>
+        </div>
+
+        <template id="snippet">
+            <div class="ui-snippet">
+                <div class="ui-heading-row">
+                    <strong></strong>
+                    <div class="ui-inline-group">
+                        <button type="button" class="ui-button-quiet" data-reset>初期値に戻す</button>
+                        <button type="button" class="ui-button-secondary" data-copy>HTML をコピー</button>
+                    </div>
+                </div>
+                <details class="ui-editor">
+                    <summary>表示と内容</summary>
+                    <div class="ui-properties"></div>
+                </details>
+                <pre class="ui-code m-0"><code></code></pre>
+            </div>
+        </template>
+    </main>
+
+    <footer class="max-w-wide">
+        <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
+    </footer>
+</body>
+
+</html>

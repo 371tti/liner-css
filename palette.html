@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Liner CSS の色見本と、単色・半透明・斜線の背景を指定する CSS。" />
+    <meta name="description" content="Liner CSS の色見本、塗りつぶし、背景エフェクト。" />
     <title>カラーと塗りつぶし — Liner CSS</title>
     <link rel="icon" href="static/liner.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
     <link rel="stylesheet" href="css/optimized/layout.css" />
     <link rel="stylesheet" href="css/optimized/ui.css" />
+    <script src="copy.js" defer></script>
     <script src="palette.js" defer></script>
 </head>
 
@@ -19,7 +20,7 @@
         <nav aria-label="このページの目次">
             <a href="#palette">カラーパレット</a>
             <a href="#fills">塗りつぶし</a>
-            <a href="#patches">斜線パッチ</a>
+            <a href="#effects">背景エフェクト</a>
         </nav>
 
         <section class="layout-section py-1" aria-labelledby="palette">
@@ -109,58 +110,48 @@
 &lt;/div&gt;</code></pre>
                 </div>
                 <div class="layout-stack m-0 gap-half">
-                    <div class="ui-fill ui-hatch py-2" style="--ui-hatch-color: var(--color-blue-1)"></div>
+                    <div class="ui-fill ui-hatch py-2"></div>
                     <strong>斜線</strong>
-                    <pre class="ui-code m-0"><code>&lt;div class="ui-hatch"
-  style="--ui-hatch-color: var(--color-blue-1)"&gt;
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-fill ui-hatch"&gt;
   …
 &lt;/div&gt;</code></pre>
                 </div>
             </div>
         </section>
 
-        <section class="layout-section" aria-labelledby="patches">
-            <h2 class="ui-rule-title" id="patches">斜線パッチ</h2>
-            <div class="ui-fill ui-fill-preview ui-hatch" id="preview" role="img" aria-label="斜線のプレビュー"></div>
-            <form id="hatch" class="layout-stack">
-                <div class="layout-cluster m-0">
-                    <label>線の色
-                        <select name="ink">
-                            <option selected>blue-1</option>
-                        </select>
-                    </label>
-                    <label>下地
-                        <select name="surface">
-                            <option>bg-0</option>
-                            <option selected>bg-1</option>
-                            <option>bg-2</option>
-                            <option value="transparent">透明</option>
-                        </select>
-                    </label>
-                    <label><input type="checkbox" name="cross" /> 交差線</label>
-                </div>
-                <div class="grid-3 tablet-grid-3 m-0">
-                    <div>
-                        <div class="ui-heading-row"><label for="angle">角度</label><output for="angle">45°</output></div>
-                        <input type="range" id="angle" name="angle" min="0" max="180" value="45" />
-                    </div>
-                    <div>
-                        <div class="ui-heading-row"><label for="thickness">太さ</label><output for="thickness">1px</output></div>
-                        <input type="range" id="thickness" name="thickness" min="1" max="12" value="1" />
-                    </div>
-                    <div>
-                        <div class="ui-heading-row"><label for="gap">間隔</label><output for="gap">7px</output></div>
-                        <input type="range" id="gap" name="gap" min="1" max="32" value="7" />
-                    </div>
-                </div>
-            </form>
-            <div class="layout-stack gap-half">
-                <div class="ui-heading-row">
-                    <button type="reset" form="hatch">初期値に戻す</button>
-                    <button id="copy-css" type="button">CSS をコピー</button>
-                </div>
-                <pre class="ui-code m-0"><code id="css"></code></pre>
+        <section class="layout-section" id="effects" aria-labelledby="effects-title">
+            <div class="ui-heading-row">
+                <h2 class="ui-rule-title flex-1" id="effects-title">背景エフェクト</h2>
+                <label class="ui-switch">
+                    <input class="ui-switch-input" type="checkbox" role="switch" id="play-effects" checked />
+                    <span class="ui-switch-track" aria-hidden="true"></span>
+                    再生
+                </label>
             </div>
+            <div class="layout-switcher">
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-effect-preview ui-dot-wave" aria-hidden="true"></div>
+                    <strong>ドットの波</strong>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-dot-wave"&gt;
+  …
+&lt;/div&gt;</code></pre>
+                </div>
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-effect-preview ui-gradient-sweep" aria-hidden="true"></div>
+                    <strong>グラデーション</strong>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-gradient-sweep"&gt;
+  …
+&lt;/div&gt;</code></pre>
+                </div>
+                <div class="layout-stack m-0 gap-half">
+                    <div class="ui-effect-preview ui-hatch ui-hatch--animated" aria-hidden="true"></div>
+                    <strong>動く斜線パッチ</strong>
+                    <pre class="ui-code m-0"><code>&lt;div class="ui-hatch ui-hatch--animated"&gt;
+  …
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+            <p><a href="tool.html#patches">斜線パッチ生成ツールへ</a></p>
         </section>
     </main>
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Liner CSS の斜線パッチを調整して HTML を生成できるツール集。" />
+    <title>ツール集 — Liner CSS</title>
+    <link rel="icon" href="static/liner.svg" />
+    <link rel="stylesheet" href="css/optimized/style.css" />
+    <link rel="stylesheet" href="css/optimized/layout.css" />
+    <link rel="stylesheet" href="css/optimized/ui.css" />
+    <script src="copy.js" defer></script>
+    <script src="tool.js" defer></script>
+</head>
+
+<body>
+    <main class="max-w-wide">
+        <h1>ツール集</h1>
+        <nav aria-label="このページの目次">
+            <a href="#patches">斜線パッチ生成</a>
+        </nav>
+
+        <section class="layout-section" aria-labelledby="patches">
+            <h2 class="ui-rule-title" id="patches">斜線パッチ生成</h2>
+            <div class="grid-2 tablet-grid-1 gap-2 mobile-gap-1">
+                <div class="ui-fill-preview">
+                    <div id="preview" class="ui-fill ui-hatch" role="img" aria-label="斜線のプレビュー"></div>
+                </div>
+                <form id="hatch" class="layout-stack m-0 gap-1">
+                    <div class="grid-2 mobile-grid-2 m-0">
+                        <label class="ui-field ui-color-field">線の色
+                            <select name="ink">
+                                <option selected>blue-1</option>
+                            </select>
+                        </label>
+                        <label class="ui-field ui-color-field">下地
+                            <select name="surface">
+                                <option>bg-0</option>
+                                <option selected>bg-1</option>
+                                <option>bg-2</option>
+                                <option value="transparent">透明</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="layout-stack m-0 gap-half">
+                        <div class="ui-range">
+                            <label for="opacity">不透明度</label>
+                            <input type="range" id="opacity" name="opacity" min="0" max="100" data-unit="%" />
+                            <output for="opacity"></output>
+                        </div>
+                        <div class="ui-range">
+                            <label for="angle">角度</label>
+                            <input type="range" id="angle" name="angle" min="0" max="180" data-unit="°" />
+                            <output for="angle"></output>
+                        </div>
+                        <div class="ui-range">
+                            <label for="thickness">太さ</label>
+                            <input type="range" id="thickness" name="thickness" min="1" max="12" data-unit="px" />
+                            <output for="thickness"></output>
+                        </div>
+                        <div class="ui-range">
+                            <label for="gap">間隔</label>
+                            <input type="range" id="gap" name="gap" min="1" max="32" data-unit="px" />
+                            <output for="gap"></output>
+                        </div>
+                    </div>
+                    <div class="grid-2 mobile-grid-2 m-0">
+                        <label class="ui-field">背景の移動
+                            <select name="motion">
+                                <option value="">停止</option>
+                                <option value="normal">順方向</option>
+                                <option value="reverse">逆方向</option>
+                            </select>
+                        </label>
+                        <label class="ui-field">1周期の時間
+                            <select name="duration" disabled>
+                                <option value="0.5">0.5 秒</option>
+                                <option value="1">1 秒</option>
+                                <option value="2" selected>2 秒</option>
+                                <option value="4">4 秒</option>
+                                <option value="8">8 秒</option>
+                            </select>
+                        </label>
+                    </div>
+                    <span id="motion-note" class="ui-note" role="status" hidden>端末の設定によりプレビューの動きを停止しています。</span>
+                    <div class="ui-heading-row">
+                        <label class="ui-switch">
+                            <input class="ui-switch-input" type="checkbox" role="switch" name="cross" />
+                            <span class="ui-switch-track" aria-hidden="true"></span>
+                            交差線
+                        </label>
+                        <button type="reset" class="ui-button-quiet">初期値に戻す</button>
+                    </div>
+                </form>
+            </div>
+            <div class="layout-stack gap-half">
+                <div class="ui-heading-row">
+                    <strong>ui.css 用 HTML</strong>
+                    <button id="copy-html" class="ui-button-primary" type="button">HTML をコピー</button>
+                </div>
+                <pre class="ui-code m-0"><code id="html"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-wide">
+        <p><a href="palette.html">カラーと塗りつぶし</a></p>
+        <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
+    </footer>
+</body>
+
+</html>

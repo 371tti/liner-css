@@ -2,6 +2,59 @@
 
 [デザイン規則](DESIGN_RULES.md) と [余白の実例](layout.html#spacing) に、情報のまとめ方とクラスの選び方を載せています。Codex ではこのリポジトリの [`$liner-css`](.agents/skills/liner-css/SKILL.md) を使えます。
 
+## UI コンポーネント
+
+[UIコンポーネント集](ui.html)では、見本を選び、「表示と内容」でラベルや表示項目、初期値などを編集できます。変更は見本とコピー用 HTML に反映され、ページを再読み込みすると初期値に戻ります。「角丸なし」をオンにすると、コピーする HTML にも `ui-square` が付きます。ボタンなど単体にも、フォームなどの親要素にも指定できます。
+
+枠線付きと塗りつぶしの入力欄は、`span` で囲んだラベルがフォーカス時に上がります。入力例が不要なときは `placeholder=" "` と半角スペースを入れると、空欄に戻したときもラベルが欄内に戻ります。
+
+```html
+<label class="ui-field">
+    <span>表示名</span>
+    <input type="text" placeholder="山田 花子">
+</label>
+<label class="ui-field ui-field--filled">
+    <span>メールアドレス</span>
+    <input type="email" placeholder="name@example.com">
+</label>
+<button class="ui-button-primary ui-square" type="button">保存</button>
+```
+
+スライダーのバーは `ui-range` が標準の太さです。細くするには `ui-range--thin`、太くするには `ui-range--thick` を追加します。ノブの大きさと操作範囲は共通です。
+
+件数とバッジには `ui-state--accent` でアクセントカラーを指定できます。状態に合わせて `ui-state--success`、`ui-state--warning`、`ui-state--danger`、`ui-state--info`、`ui-state--purple` も使えます。
+
+```html
+<span class="ui-count ui-state--accent">12</span>
+<span class="ui-badge ui-state--success">完了</span>
+```
+
+### 通知とナビゲーション
+
+[通知](ui.html#feedback)はカードと同じ背景色を使い、外枠は付けません。`ui-alert` は左側の縦バー、`ui-toast` はドットに状態色が付きます。どちらも装飾用の HTML は不要です。
+
+[ナビゲーション](ui.html#navigation)の `ui-tabs` と `ui-nav-bar` は、現在のリンクに `aria-current="page"` を付けます。見本では項目を押すと選択状態とコピー用 HTML が変わります。コピーした HTML のリンクは通常どおり移動します。
+
+## 斜線パッチ
+
+`style.css`、`ui.css` の順に読み込み、背景を付けたい要素に `.ui-hatch` を指定します。背景を流すには `.ui-hatch--animated`、交差線には `.ui-hatch--cross` を追加します。
+
+```html
+<div class="ui-fill ui-hatch ui-hatch--animated"></div>
+```
+
+標準は 45°、線幅と間隔は各 10px、1 周期は 2 秒です。`--ui-hatch-duration: 4s` で周期を変更し、`--ui-hatch-direction: reverse` で逆方向に流せます。[斜線パッチ生成ツール](tool.html#patches)で調整した HTML をコピーできます。
+
+## 背景エフェクト
+
+`style.css` と `ui.css` を読み込み、背景を付けたい要素にクラスを指定します。[背景エフェクト](palette.html#effects)でドットの波、グラデーション、動く斜線パッチを確認できます。いずれも JavaScript なしで動き、端末で動きを減らす設定を有効にすると停止します。
+
+```html
+<div class="ui-dot-wave">…</div>
+<div class="ui-gradient-sweep">…</div>
+<div class="ui-hatch ui-hatch--animated">…</div>
+```
+
 ## CSS の編集と最適化
 
 - 編集用のCSSは `css/edit/` にあります。通常の変更はここで行います。
@@ -36,7 +89,7 @@ GitHub Pages のプロジェクトサイトはリポジトリ名のパス配下�
 
 - `--minify` はCSSを圧縮し、値の短縮や隣接ルールの統合などを行います。
 - `--targets "<Browserslist query>"` を付けると、指定した対応ブラウザーに合わせて構文変換やベンダープレフィックスを調整できます。
-- `--bundle` は CSS の `@import` をまとめるオプションです。このプロジェクトは3ファイルを別々に読み込むため使いません。
+- `--bundle` は CSS の `@import` をまとめるオプションです。このプロジェクトでは必要な CSS を個別に読み込むため使いません。
 
 ## アイデア
 

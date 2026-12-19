@@ -6,8 +6,10 @@
     <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
       <path d="M0 30V0H30" stroke="#a2a6af" stroke-width="1.3"/>
     </pattern>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-      <path d="M0 6L6 0" stroke="#bbcdfb" stroke-width="1.2"/>
+    <!-- Undo the sheet projection so the stripes stay at 45° in the illustration. -->
+    <pattern id="hatch" width="20" height="20" patternUnits="userSpaceOnUse"
+             patternTransform="matrix(.625 .625 -1.2987 1.2987 0 0) rotate(45)">
+      <rect width="20" height="10" fill="#bbcdfb" fill-opacity=".5"/>
     </pattern>
     <radialGradient id="fade">
       <stop stop-color="white"/>
