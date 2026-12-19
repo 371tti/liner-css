@@ -351,7 +351,6 @@ hr.ui-divider {
 }
 
 a:is(.ui-button-primary, .ui-button-secondary, .ui-button-quiet, .ui-button-danger):where(:not([hidden])) {
-    -webkit-tap-highlight-color: transparent;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -955,7 +954,6 @@ a.ui-avatar {
 .ui-toast > span { padding-block: .5rem; }
 
 .ui-toast > :is(a, button) {
-    -webkit-tap-highlight-color: transparent;
     grid-column: 3;
     margin-inline-end: -.5rem;
     padding: .625rem .5rem;

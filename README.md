@@ -115,6 +115,8 @@ HTML 標準の `<input type="range">` は数値を 1 つ選ぶスライダーで
 <button class="ui-button-primary" type="button">保存</button>
 ```
 
+ページ移動には `<a class="ui-button-primary" href="tool.html">ツール集</a>` のようにリンクを使うと、ボタンの見た目でも長押しで URL をコピーできます。
+
 ### アコーディオン
 
 [単独の開閉欄](component.html#interactive)は `style.css` と標準の `details`、`summary` だけで使えます。[複数の項目](ui.html#accordion)をまとめるときは `ui.css` を読み込み、`ui-accordion` で囲みます。

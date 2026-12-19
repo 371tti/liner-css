@@ -68,9 +68,11 @@
 
 ## 動きと背景
 
-両端が丸いボタンは押している間だけ角の半径が `.875rem` になる。押下は共通時間の半分、復帰は通常の時間。標準のボタンやボタン風リンクには CSS が適用されるので、JS で押下状態を足さない。
+両端が丸いボタンは押している間だけ角の半径が `.875rem` になる。押下は共通時間の30%、復帰は通常の時間。標準のボタンやボタン風リンクには CSS が適用されるので、JS で押下状態を足さない。
 
-ボタン類は `-webkit-tap-highlight-color: transparent` でブラウザー標準のタップ色だけを消す。既存の `:hover`、`:active`、`:focus-visible` は維持する。
+`style.css` の `html` に指定した `-webkit-tap-highlight-color: transparent` で、ページ全体のブラウザー標準のタップ色だけを消す。既存の `:hover`、`:active`、`:focus-visible` は維持する。
+
+長押しで URL をコピーできるように、ページ移動には `href` のある `a` を使う。ボタン風リンクやトースト内のリンクでも、標準の長押しメニューを残す。
 
 - ページやポップアップの出現・消滅は基本 CSS の `--transition-duration` と `--transition-function` を共有。出現は scale 0.95 → 1 と opacity 0 → 1、消滅は逆。背面は透明度だけを変える。基本 CSS が処理する動きに二重のアニメーションを足さない。ドラッグ中のつまみと針は直接追従させる。
 - 準備中の背景 は `ui-dot-wave`、`ui-gradient-sweep`、`ui-hatch ui-hatch--animated` のいずれか。水平なドット波、左から右へのグラデーション、移動する斜線。斜線は標準で 45°、線と間隔が各 10px。調整する場合はページ専用 CSS で `--ui-hatch-angle`、`--ui-hatch-width`、`--ui-hatch-gap` を対象に指定する。

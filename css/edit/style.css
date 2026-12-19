@@ -167,6 +167,7 @@
 }
 
 html {
+    -webkit-tap-highlight-color: transparent;
     font: var(--font-size)/1.75 var(--font-family);
     font-variant-ligatures: common-ligatures contextual;
     overflow-wrap: anywhere;
@@ -643,7 +644,12 @@ input:disabled {
 }
 
 :where(button, input:is([type=button], [type=submit], [type=reset], [type=color], [type=file])) {
-    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+
+    @media (pointer: coarse) {
+        -webkit-user-select: none;
+        user-select: none;
+    }
 }
 
 :where(button, input[type=button], input[type=submit], input[type=reset]):where(:not([hidden])),
@@ -663,7 +669,7 @@ input::file-selector-button {
 
 :where(button:enabled, input:enabled, a[href]):active:not([aria-disabled=true]) {
     --button-radius: .875rem;
-    --button-shape-transition: calc(var(--transition-duration) * .5) var(--transition-function);
+    --button-shape-transition: calc(var(--transition-duration) * .3) var(--transition-function);
 }
 
 :where(button, input):where([type=submit]) {
