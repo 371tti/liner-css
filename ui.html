@@ -6,11 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Liner CSS の UI コンポーネントの表示項目や内容を編集し、HTML をコピーできます。" />
     <title>UIコンポーネント集 — Liner CSS</title>
-    <link rel="icon" href="static/liner.svg" />
+    <link rel="icon" href="static/icons/stack-2.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
     <link rel="stylesheet" href="css/optimized/layout.css" />
     <link rel="stylesheet" href="css/optimized/ui.css" />
     <script src="copy.js" defer></script>
+    <script src="date-picker.js" defer></script>
+    <script src="color-picker.js" defer></script>
     <script src="ui.js" defer></script>
 </head>
 
@@ -19,7 +21,9 @@
         <h1>UIコンポーネント集</h1>
         <nav aria-label="このページの目次">
             <a href="#inputs">入力</a>
+            <a href="#dates">日付と時刻</a>
             <a href="#selection">選択</a>
+            <a href="#sliders">スライダー</a>
             <a href="#actions">ボタン</a>
             <a href="#status">状態表示</a>
             <a href="#feedback">通知</a>
@@ -30,18 +34,11 @@
         <div class="ui-heading-row py-1">
             <span class="ui-note">style.css、layout.css、ui.css の順に読み込みます。</span>
             <div id="controls" hidden>
-                <div class="layout-cluster m-0 gap-2 mobile-gap-1">
-                    <label class="ui-switch">
-                        <input class="ui-switch-input" type="checkbox" role="switch" id="square" />
-                        <span class="ui-switch-track" aria-hidden="true"></span>
-                        角丸なし
-                    </label>
-                    <label class="ui-switch">
-                        <input class="ui-switch-input" type="checkbox" role="switch" id="show-code" checked />
-                        <span class="ui-switch-track" aria-hidden="true"></span>
-                        編集と HTML
-                    </label>
-                </div>
+                <label class="ui-switch">
+                    <input class="ui-switch-input" type="checkbox" role="switch" id="show-code" checked />
+                    <span class="ui-switch-track" aria-hidden="true"></span>
+                    編集と HTML
+                </label>
             </div>
         </div>
 
@@ -114,12 +111,112 @@
                     <div class="ui-example">
                         <h3 class="ui-panel-title">検索バー</h3>
                         <div data-example>
-                            <div class="ui-search-field">
-                                <img class="ui-search-icon ui-glyph"
-                                    src="static/icons/search.svg" alt="">
-                                <input class="ui-search-input" type="search"
-                                    aria-label="ファイルを検索" placeholder="ファイルを検索">
-                            </div>
+                            <input type="search" aria-label="ファイルを検索" placeholder="ファイルを検索">
+                        </div>
+                    </div>
+                    <div class="ui-example" id="colors">
+                        <h3 class="ui-panel-title">カラーピッカー</h3>
+                        <p class="ui-note">色の調整と変換には <a href="color-picker.js">color-picker.js</a> を読み込みます。</p>
+                        <div data-example>
+                            <label class="ui-inline-group">
+                                <span data-edit="ラベル">アクセント色</span>
+                                <input type="color" name="color" value="#8c99bc">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example" id="files">
+                        <h3 class="ui-panel-title">ファイル選択</h3>
+                        <div data-example>
+                            <label class="ui-inline-group">
+                                <span data-edit="ラベル">添付ファイル</span>
+                                <input type="file" name="attachment">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <section class="layout-section" aria-labelledby="dates">
+                    <h2 class="ui-rule-title" id="dates">日付と時刻</h2>
+                    <p class="ui-note">各ピッカーには <a href="date-picker.js">date-picker.js</a> を読み込みます。</p>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">日付ピッカー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">予定日</span>
+                                <input type="date" name="date">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">時刻ピッカー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">開始時刻</span>
+                                <input type="time" name="time">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">日時ピッカー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">開催日時</span>
+                                <input type="datetime-local" name="datetime-local">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">月ピッカー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">対象月</span>
+                                <input type="month" name="month">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">週ピッカー</h3>
+                        <div data-example>
+                            <label class="ui-field">
+                                <span data-edit="ラベル">対象週</span>
+                                <input type="week" name="week">
+                            </label>
+                        </div>
+                    </div>
+                    <p class="ui-note">期間や時間帯は <code>data-range</code> で開始と終了を連動させます。</p>
+                    <div class="ui-example" id="ranges">
+                        <h3 class="ui-panel-title">期間</h3>
+                        <div data-example>
+                            <fieldset class="m-0" data-range>
+                                <legend>期間（2026年12月）</legend>
+                                <p>
+                                    <label><span data-edit="開始ラベル">開始日</span>
+                                        <input type="date" name="start-date" min="2026-12-01" max="2026-12-31">
+                                    </label>
+                                </p>
+                                <p>
+                                    <label><span data-edit="終了ラベル">終了日</span>
+                                        <input type="date" name="end-date" min="2026-12-01" max="2026-12-31">
+                                    </label>
+                                </p>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="ui-example" id="time-range">
+                        <h3 class="ui-panel-title">時間帯</h3>
+                        <div data-example>
+                            <fieldset class="m-0" data-range>
+                                <legend>時間帯（9:00〜18:00、15分刻み）</legend>
+                                <p>
+                                    <label><span data-edit="開始ラベル">開始時刻</span>
+                                        <input type="time" name="start-time" min="09:00" max="18:00" step="900">
+                                    </label>
+                                </p>
+                                <p>
+                                    <label><span data-edit="終了ラベル">終了時刻</span>
+                                        <input type="time" name="end-time" min="09:00" max="18:00" step="900">
+                                    </label>
+                                </p>
+                            </fieldset>
                         </div>
                     </div>
                 </section>
@@ -157,14 +254,57 @@
                             </div>
                         </div>
                     </div>
+                </section>
+                <section class="layout-section" aria-labelledby="sliders">
+                    <h2 class="ui-rule-title" id="sliders">スライダー</h2>
                     <div class="ui-example">
-                        <h3 class="ui-panel-title">スライダー</h3>
+                        <h3 class="ui-panel-title">連続</h3>
                         <div data-example>
                             <div class="ui-range">
                                 <label data-edit="ラベル" for="volume">音量</label>
-                                <input id="volume" type="range" min="0" max="100" value="60"
-                                    oninput="this.nextElementSibling.value = this.value + '%'">
-                                <output for="volume">60%</output>
+                                <input id="volume" type="range" value="60">
+                                <output for="volume"></output>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">離散</h3>
+                        <div data-example>
+                            <div class="ui-range">
+                                <label data-edit="ラベル" for="brightness">明るさ</label>
+                                <input id="brightness" type="range" min="0" max="100" step="10" value="40">
+                                <output for="brightness"></output>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">中央基準</h3>
+                        <div data-example>
+                            <div class="ui-range ui-range--centered">
+                                <label data-edit="ラベル" for="balance">左右</label>
+                                <input id="balance" type="range" min="-50" max="50" step="10" value="-20">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">範囲選択</h3>
+                        <div data-example>
+                            <div class="ui-range ui-range--interval" role="group" aria-labelledby="clip">
+                                <span id="clip" data-edit="ラベル">区間</span>
+                                <input type="range" id="point-a" aria-label="位置 A" value="20">
+                                <input type="range" id="point-b" aria-label="位置 B" value="75">
+                                <output for="point-a point-b"></output>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example">
+                        <h3 class="ui-panel-title">離散の範囲選択</h3>
+                        <div data-example>
+                            <div class="ui-range ui-range--interval ui-range--thick" role="group" aria-labelledby="level">
+                                <span id="level" data-edit="ラベル">調光域</span>
+                                <input type="range" id="level-a" aria-label="明るさ A" min="0" max="100" step="10" value="30">
+                                <input type="range" id="level-b" aria-label="明るさ B" min="0" max="100" step="10" value="80">
+                                <output for="level-a level-b"></output>
                             </div>
                         </div>
                     </div>
@@ -295,13 +435,32 @@
                             </div>
                         </div>
                     </div>
-                    <div class="ui-example">
+                    <div class="ui-example" id="divider">
+                        <h3 class="ui-panel-title">パネル内の区切り線</h3>
+                        <div data-example>
+                            <div class="ui-panel">
+                                <div class="ui-heading-row">
+                                    <span data-edit="項目名">使用容量</span>
+                                    <strong data-edit="使用量">3.2 GB / 10 GB</strong>
+                                </div>
+                                <hr class="ui-divider" aria-hidden="true">
+                                <p class="ui-description" data-edit="内訳">写真 2.4 GB、書類 0.8 GB</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui-example" id="accordion">
                         <h3 class="ui-panel-title">アコーディオン</h3>
                         <div data-example>
-                            <details class="ui-panel ui-accordion">
-                                <summary data-edit="見出し">共有範囲を変更するには？</summary>
-                                <p data-edit="本文">共有設定から、閲覧を許可するメンバーを選びます。</p>
-                            </details>
+                            <div class="ui-accordion">
+                                <details name="sharing" open>
+                                    <summary data-edit="見出し 1">誰がこのファイルを閲覧できますか？</summary>
+                                    <p data-edit="本文 1">共有設定で招待したメンバーだけが閲覧できます。</p>
+                                </details>
+                                <details name="sharing">
+                                    <summary data-edit="見出し 2">共有を停止するには？</summary>
+                                    <p data-edit="本文 2">共有設定でメンバーの名前を選び、「アクセス権を削除」を押します。</p>
+                                </details>
+                            </div>
                         </div>
                     </div>
                     <div class="ui-example">
@@ -363,21 +522,17 @@
                         <h3 class="ui-panel-title">ナビゲーションバー</h3>
                         <div data-example>
                             <nav class="ui-nav-bar" aria-label="メインメニュー">
-                                <a href="ui.html" aria-current="page">
-                                    <img class="ui-glyph" src="static/icons/layout-dashboard.svg" alt="" width="22">
+                                <a href="ui.html" aria-current="page" data-icon="layout-dashboard">
                                     <span data-edit="項目 1">UI 部品</span>
                                 </a>
-                                <a href="layout.html">
-                                    <img class="ui-glyph" src="static/icons/circle-rectangle.svg" alt="" width="22">
+                                <a href="layout.html" data-icon="circle-rectangle">
                                     <span data-edit="項目 2">配置</span>
                                 </a>
-                                <a href="#feedback">
-                                    <img class="ui-glyph" src="static/icons/message-2.svg" alt="" width="22">
+                                <a href="#feedback" data-icon="message-2">
                                     <span data-edit="項目 3">通知</span>
                                     <span class="ui-count ui-state--accent" data-optional="未読件数">3</span>
                                 </a>
-                                <a href="tool.html">
-                                    <img class="ui-glyph" src="static/icons/settings.svg" alt="" width="22">
+                                <a href="tool.html" data-icon="settings">
                                     <span data-edit="項目 4">ツール</span>
                                 </a>
                             </nav>
@@ -401,6 +556,7 @@
                     <summary>表示と内容</summary>
                     <div class="ui-properties"></div>
                 </details>
+                <hr class="ui-divider" aria-hidden="true">
                 <pre class="ui-code m-0"><code></code></pre>
             </div>
         </template>

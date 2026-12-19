@@ -4,100 +4,553 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Liner CSS の layout.css に含まれるクラスと CSS 変数の一覧。段組み、Flex、サイズ、余白と画面幅別の指定を実例で確認できます。" />
     <title>レイアウト — Liner CSS</title>
-    <link rel="icon" href="static/liner.svg" />
+    <link rel="icon" href="static/icons/stack-2.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
     <link rel="stylesheet" href="css/optimized/layout.css" />
     <link rel="stylesheet" href="css/optimized/ui.css" />
 </head>
 
 <body>
-    <main style="--ui-hatch-color: var(--color-border)">
+    <main class="max-w-wide" style="--ui-hatch-color: var(--color-border)">
         <h1>レイアウト</h1>
         <nav aria-label="このページの目次">
             <a href="#grid">段組み</a>
+            <a href="#span">列と行の指定</a>
             <a href="#flex">並べ方</a>
+            <a href="#areas">サイドバー</a>
+            <a href="#container">コンテナ</a>
+            <a href="#size">幅と高さ</a>
+            <a href="#align">整列</a>
             <a href="#spacing">余白</a>
+            <a href="#responsive">画面幅別</a>
+            <a href="#variables">CSS 変数</a>
         </nav>
+        <p class="ui-note py-1"><a href="css/edit/layout.css">layout.css</a> の全 170 クラス。基本の指定に、タブレット用（36.01em〜48em）とモバイル用（36em 以下）を組み合わせます。</p>
 
-        <section class="layout-section py-1" aria-labelledby="grid">
+        <section class="layout-section" aria-labelledby="grid">
             <h2 class="ui-rule-title" id="grid">段組み</h2>
             <div class="layout-stack gap-half">
-                <span class="ui-note">.grid-2.mobile-grid-2</span>
-                <div class="grid-2 mobile-grid-2 m-0">
-                    <div class="ui-fill ui-fill--tint">01</div>
-                    <div class="ui-fill ui-fill--tint">02</div>
-                </div>
-            </div>
-            <div class="layout-stack gap-half">
-                <span class="ui-note">.grid-3</span>
-                <div class="grid-3 m-0">
+                <span class="ui-note">.grid-3　画面幅に合わせて列数を変更</span>
+                <div class="grid-3">
                     <div class="ui-fill ui-fill--tint">01</div>
                     <div class="ui-fill ui-fill--tint">02</div>
                     <div class="ui-fill ui-fill--tint">03</div>
                 </div>
             </div>
             <div class="layout-stack gap-half">
-                <span class="ui-note">.layout-split</span>
-                <div class="layout-split m-0">
-                    <div class="ui-fill ui-fill--tint">本文</div>
-                    <div class="ui-fill ui-hatch">補足</div>
+                <span class="ui-note">.grid-2.mobile-grid-2　常に 2 列</span>
+                <div class="grid-2 mobile-grid-2">
+                    <div class="ui-fill ui-fill--tint">01</div>
+                    <div class="ui-fill ui-fill--tint">02</div>
                 </div>
             </div>
-            <p class="ui-note">.grid-3 は 48em 以下で 2 列、36em 以下で 1 列。先頭の例は 2 列を維持します。</p>
+            <div class="layout-stack gap-half">
+                <span class="ui-note">.grid-auto　最小幅を 12rem にして自動で折り返す</span>
+                <div class="grid-auto gap-half" style="--layout-min: 12rem">
+                    <div class="ui-fill ui-fill--tint">01</div>
+                    <div class="ui-fill ui-fill--tint">02</div>
+                    <div class="ui-fill ui-fill--tint">03</div>
+                    <div class="ui-fill ui-fill--tint">04</div>
+                    <div class="ui-fill ui-fill--tint">05</div>
+                </div>
+                <pre class="ui-code m-0"><code>&lt;div class="grid-auto gap-half" style="--layout-min: 12rem"&gt;
+  …
+&lt;/div&gt;</code></pre>
+            </div>
+            <table class="ui-reference">
+                <thead>
+                    <tr>
+                        <th scope="col">クラス</th>
+                        <th scope="col">標準</th>
+                        <th scope="col">タブレット</th>
+                        <th scope="col">モバイル</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><code>.grid-1</code></th><td>1列</td><td>1列</td><td>1列</td></tr>
+                    <tr><th scope="row"><code>.grid-2</code></th><td>2列</td><td>2列</td><td>1列</td></tr>
+                    <tr><th scope="row"><code>.grid-3</code></th><td>3列</td><td>2列</td><td>1列</td></tr>
+                    <tr><th scope="row"><code>.grid-4</code></th><td>4列</td><td>2列</td><td>1列</td></tr>
+                    <tr><th scope="row"><code>.grid-12</code></th><td>12列</td><td>8列</td><td>4列</td></tr>
+                    <tr><th scope="row"><code>.grid-auto</code></th><td colspan="3">親に収まる列数で等分します。最小幅は <code>--layout-min</code>（既定 16em）で、親がそれより狭い場合は 1 列になります。</td></tr>
+                </tbody>
+            </table>
+            <p class="ui-note">上書きする列数は<a href="#responsive">画面幅別のクラス</a>で指定します。タブレット用の指定はモバイルには引き継がれません。</p>
+        </section>
+
+        <section class="layout-section" aria-labelledby="span">
+            <h2 class="ui-rule-title" id="span">列と行の指定</h2>
+            <div class="layout-stack gap-half">
+                <span class="ui-note">.grid-12　標準は 8 ＋ 4 列、タブレットは 5 ＋ 3 列、モバイルは全幅</span>
+                <div class="grid-12 gap-half">
+                    <div class="ui-fill ui-fill--tint col-span-8 tablet-col-span-5">本文</div>
+                    <div class="ui-fill ui-hatch col-span-4 tablet-col-span-3">補足</div>
+                </div>
+            </div>
+            <pre class="ui-code"><code>&lt;div class="grid-12 gap-half"&gt;
+  &lt;div class="col-span-8 tablet-col-span-5"&gt;本文&lt;/div&gt;
+  &lt;div class="col-span-4 tablet-col-span-3"&gt;補足&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half">
+                        <code>.col-span-1</code>
+                        <code>.col-span-2</code>
+                        <code>.col-span-3</code>
+                        <code>.col-span-4</code>
+                        <code>.col-span-5</code>
+                        <code>.col-span-6</code>
+                        <code>.col-span-7</code>
+                        <code>.col-span-8</code>
+                        <code>.col-span-9</code>
+                        <code>.col-span-10</code>
+                        <code>.col-span-11</code>
+                        <code>.col-span-12</code>
+                    </dt>
+                    <dd>Grid の子に指定し、末尾の数字の分だけ列を使います。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.col-span-full</code></dt>
+                    <dd>先頭から最終列まで、行の全幅を使います。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.row-span-2</code> <code>.row-span-3</code> <code>.row-span-4</code></dt>
+                    <dd>子が占める行数を指定します。</dd>
+                </div>
+            </dl>
+            <p class="ui-note"><code>.grid-12</code> 直下の列指定はタブレット・モバイルで全幅に戻り、行指定はモバイルで自動配置に戻ります。分割を保つには各画面幅の span を子に指定します。</p>
         </section>
 
         <section class="layout-section" aria-labelledby="flex">
             <h2 class="ui-rule-title" id="flex">並べ方</h2>
             <div class="grid-2">
-                <div class="layout-stack m-0 gap-half">
-                    <span class="ui-note">縦並び　.layout-stack</span>
-                    <div class="layout-stack m-0 gap-half">
-                        <span class="ui-fill">index.html</span>
-                        <span class="ui-fill">layout.html</span>
-                        <span class="ui-fill">palette.html</span>
+                <div class="layout-stack gap-half">
+                    <span class="ui-note">.layout-stack　縦に積む</span>
+                    <div class="layout-stack gap-half">
+                        <div class="ui-fill ui-fill--tint">index.html</div>
+                        <div class="ui-fill ui-fill--tint">layout.html</div>
+                        <div class="ui-fill ui-fill--tint">palette.html</div>
                     </div>
                 </div>
-                <div class="layout-stack m-0 gap-half">
-                    <span class="ui-note">折り返し　.layout-cluster</span>
-                    <div class="layout-cluster m-0 gap-half">
-                        <span class="ui-fill">index.html</span>
-                        <span class="ui-fill">layout.html</span>
-                        <span class="ui-fill">palette.html</span>
+                <div class="layout-stack gap-half">
+                    <span class="ui-note">.layout-cluster　横並びで折り返す</span>
+                    <div class="layout-cluster gap-half">
+                        <div class="ui-fill ui-fill--tint">index.html</div>
+                        <div class="ui-fill ui-fill--tint">layout.html</div>
+                        <div class="ui-fill ui-fill--tint">palette.html</div>
                     </div>
                 </div>
             </div>
+            <div class="layout-stack gap-half">
+                <span class="ui-note">.layout-split　本文と補足を 2 対 1 に分割</span>
+                <div class="layout-split">
+                    <div class="ui-fill ui-fill--tint">本文</div>
+                    <div class="ui-fill ui-hatch">補足</div>
+                </div>
+            </div>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-stack</code></dt>
+                    <dd>1 列の Grid で上から順に並べます。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-cluster</code></dt>
+                    <dd>高さの違う項目を中央にそろえ、横幅が足りなくなると折り返します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-switcher</code></dt>
+                    <dd><code>--layout-min</code> を基準に折り返し、行ごとに余った幅を分けます。子に <code>.flex-none</code> を付けると、その項目の伸縮を止められます。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-split</code></dt>
+                    <dd>2 対 1 の 2 列。モバイルでは上から順に 1 列になります。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.flex-row</code></dt>
+                    <dd>横並び。タブレットとモバイルでは折り返します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.flex-column</code></dt>
+                    <dd>縦並びの Flex コンテナにします。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.flex-wrap</code></dt>
+                    <dd>Flex の親に付けて折り返しを許可します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.flex-1</code></dt>
+                    <dd>Flex の子に付けて残りの空間を分けます。最小幅は 0 です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.flex-none</code></dt>
+                    <dd>Flex の子の伸縮を止め、指定サイズや内容の大きさを保ちます。</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="layout-section" aria-labelledby="areas">
+            <h2 class="ui-rule-title" id="areas">サイドバー</h2>
+            <div class="layout-stack gap-half">
+                <span class="ui-note">.layout-sidebar-both　子の配置先をクラスで指定</span>
+                <div class="layout-sidebar-both">
+                    <div class="ui-fill area-main ui-fill--tint">本文</div>
+                    <div class="ui-fill area-left ui-hatch">左側</div>
+                    <div class="ui-fill area-right ui-hatch">右側</div>
+                </div>
+            </div>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-sidebar-left</code></dt>
+                    <dd>左に <code>.area-sidebar</code>、右に <code>.area-main</code>。モバイルではサイドバーが先です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-sidebar-right</code></dt>
+                    <dd>左に <code>.area-main</code>、右に <code>.area-sidebar</code>。モバイルでは本文が先です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-sidebar-both</code></dt>
+                    <dd><code>.area-left</code>、<code>.area-main</code>、<code>.area-right</code> の 3 列。タブレットでは本文の下に左右を並べ、モバイルでは本文、左、右の順に積みます。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-holy-grail</code></dt>
+                    <dd>上段は <code>.area-header</code>、中段は <code>.area-nav</code>、<code>.area-main</code>、<code>.area-aside</code>、下段は <code>.area-footer</code>。最小の高さは 100svh です。</dd>
+                </div>
+            </dl>
+            <p class="ui-note">領域クラスは親の直下に付けます。片側のサイドバーは標準で最小 10rem、タブレットで最小 8rem です。<code>.layout-holy-grail</code> はタブレットで補足を本文の下に移し、モバイルで 1 列にします。</p>
+        </section>
+
+        <section class="layout-section" aria-labelledby="container">
+            <h2 class="ui-rule-title" id="container">コンテナ</h2>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.content</code> <code>.max-w-content</code></dt>
+                    <dd>本文幅（既定 200mm）を上限に中央配置します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.max-w-wide</code></dt>
+                    <dd>広幅（既定 300mm）を上限に中央配置します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-container</code> <code>.layout-container-wide</code></dt>
+                    <dd>それぞれ本文幅と広幅で中央に配置し、上下にグループの余白を取ります。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-section</code></dt>
+                    <dd>見出しと内容を 1 列にまとめます。直下の上下マージンを取り除き、項目間は <code>--space-group</code>、末尾は <code>--space-section</code> で調整します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-form-row</code></dt>
+                    <dd>ラベルと入力欄を 1 対 2 で並べます。左列は最小 11rem、48em 以下では 1 列です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.layout-catalog</code></dt>
+                    <dd>直下に表示中の <code>aside</code> があると 2 列になります。右欄はスクロールに追従し、中身を個別にスクロールできます。<a href="ui.html">UI コンポーネント集</a>で使用しています。</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="layout-section" aria-labelledby="size">
+            <h2 class="ui-rule-title" id="size">幅と高さ</h2>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.w-auto</code> <code>.w-25</code> <code>.w-50</code> <code>.w-75</code> <code>.w-100</code></dt>
+                    <dd>幅を自動、25%、50%、75%、100% にします。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.h-auto</code> <code>.h-25</code> <code>.h-50</code> <code>.h-75</code> <code>.h-100</code></dt>
+                    <dd>高さを自動、25%、50%、75%、100% にします。割合指定には基準となる親の高さが必要です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.min-w-0</code> <code>.min-h-0</code></dt>
+                    <dd>最小幅、最小高さをそれぞれ 0 にします。Grid や Flex の子を内容より小さく縮める場合に使います。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.h-screen</code> <code>.min-h-screen</code></dt>
+                    <dd>高さ、最小高さをそれぞれ画面の高さ（100svh）にします。</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="layout-section" aria-labelledby="align">
+            <h2 class="ui-rule-title" id="align">整列</h2>
+            <div class="layout-stack gap-half">
+                <span class="ui-note">.flex-row.x-between.y-center　両端に配置して縦位置をそろえる</span>
+                <div class="flex-row x-between y-center">
+                    <div class="ui-fill ui-fill--tint">ファイル名</div>
+                    <div class="ui-fill ui-hatch">更新日</div>
+                </div>
+            </div>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.x-start</code> <code>.x-center</code> <code>.x-end</code></dt>
+                    <dd>主軸の先頭、中央、末尾に寄せます。Grid では各セルの中も同じ向きにそろえます。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.x-between</code></dt>
+                    <dd>最初と最後の項目を両端に寄せ、余った空間を項目の間に均等に配ります。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.y-start</code> <code>.y-center</code> <code>.y-end</code></dt>
+                    <dd>交差軸の先頭、中央、末尾にそろえます。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.xy-center</code></dt>
+                    <dd>両方向の中央にそろえます。</dd>
+                </div>
+            </dl>
+            <p class="ui-note">整列クラスは親に指定します。<code>.flex-column</code> では主軸が縦になるため、x は縦方向、y は横方向に作用します。</p>
         </section>
 
         <section class="layout-section" aria-labelledby="spacing">
             <h2 class="ui-rule-title" id="spacing">余白</h2>
+            <p>Grid と Flex はレイアウトの外側に余白を足しません。入れ子にしたときは、それぞれの親で項目間の余白を指定します。</p>
             <div class="grid-3 tablet-grid-3">
-                <div class="layout-stack m-0 gap-half">
+                <div class="layout-stack gap-half">
                     <span class="ui-note">.gap-half　0.5em</span>
-                    <div class="flex-row gap-half m-0 ui-hatch">
+                    <div class="flex-row gap-half ui-hatch">
                         <div class="ui-fill flex-1">左</div>
                         <div class="ui-fill flex-1">右</div>
                     </div>
                 </div>
-                <div class="layout-stack m-0 gap-half">
+                <div class="layout-stack gap-half">
                     <span class="ui-note">.gap-1　1em</span>
-                    <div class="flex-row gap-1 m-0 ui-hatch">
+                    <div class="flex-row gap-1 ui-hatch">
                         <div class="ui-fill flex-1">左</div>
                         <div class="ui-fill flex-1">右</div>
                     </div>
                 </div>
-                <div class="layout-stack m-0 gap-half">
+                <div class="layout-stack gap-half">
                     <span class="ui-note">.gap-2　2em</span>
-                    <div class="flex-row gap-2 m-0 ui-hatch">
+                    <div class="flex-row gap-2 ui-hatch">
                         <div class="ui-fill flex-1">左</div>
                         <div class="ui-fill flex-1">右</div>
                     </div>
                 </div>
             </div>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.gap-0</code> <code>.gap-half</code> <code>.gap-1</code> <code>.gap-2</code></dt>
+                    <dd>項目間を <code>--frame-padding</code> の 0、0.5、1、2 倍にします。<code>--layout-gap</code> を使う Grid や Flex の親に指定します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.m-0</code> <code>.m-1</code> <code>.m-2</code></dt>
+                    <dd>四辺の外側に <code>--layout-space</code> の 0、1、2 倍の余白を取ります。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.m-auto</code> <code>.mx-auto</code> <code>.my-auto</code></dt>
+                    <dd>外側の余白を自動にします。順に全方向、左右、上下に適用します。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.p-0</code> <code>.p-1</code> <code>.p-2</code></dt>
+                    <dd>四辺の内側に <code>--layout-space</code> の 0、1、2 倍の余白を取ります。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>.px-1</code> <code>.px-2</code> <code>.py-1</code> <code>.py-2</code></dt>
+                    <dd><code>px-</code> は左右、<code>py-</code> は上下の内側に基準の 1 倍、2 倍の余白を取ります。</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="layout-section" aria-labelledby="responsive">
+            <h2 class="ui-rule-title" id="responsive">画面幅別</h2>
+            <p class="ui-note">各幅で使える上書きクラスの一覧です。親に段組みや並べ方を、子に列数や行数を指定します。</p>
+            <div class="grid-2">
+                <div class="layout-stack">
+                    <h3 class="ui-panel-title">タブレット　36.01em〜48em</h3>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">段組み</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-grid-1</code>
+                            <code>.tablet-grid-2</code>
+                            <code>.tablet-grid-3</code>
+                            <code>.tablet-grid-4</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">列の指定</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-col-span-1</code>
+                            <code>.tablet-col-span-2</code>
+                            <code>.tablet-col-span-3</code>
+                            <code>.tablet-col-span-4</code>
+                            <code>.tablet-col-span-5</code>
+                            <code>.tablet-col-span-6</code>
+                            <code>.tablet-col-span-7</code>
+                            <code>.tablet-col-span-8</code>
+                            <code>.tablet-col-span-full</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">行の指定</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-row-span-2</code>
+                            <code>.tablet-row-span-3</code>
+                            <code>.tablet-row-span-4</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">並べ方</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-flex-row</code>
+                            <code>.tablet-flex-column</code>
+                            <code>.tablet-flex-wrap</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">幅</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-w-auto</code>
+                            <code>.tablet-w-25</code>
+                            <code>.tablet-w-50</code>
+                            <code>.tablet-w-75</code>
+                            <code>.tablet-w-100</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">高さ</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-h-auto</code>
+                            <code>.tablet-h-25</code>
+                            <code>.tablet-h-50</code>
+                            <code>.tablet-h-75</code>
+                            <code>.tablet-h-100</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">整列</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-x-start</code>
+                            <code>.tablet-x-center</code>
+                            <code>.tablet-x-end</code>
+                            <code>.tablet-y-start</code>
+                            <code>.tablet-y-center</code>
+                            <code>.tablet-y-end</code>
+                            <code>.tablet-xy-center</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">余白</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.tablet-gap-0</code>
+                            <code>.tablet-gap-half</code>
+                            <code>.tablet-gap-1</code>
+                            <code>.tablet-gap-2</code>
+                            <code>.tablet-m-0</code>
+                            <code>.tablet-p-0</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="layout-stack">
+                    <h3 class="ui-panel-title">モバイル　36em 以下</h3>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">段組み</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-grid-1</code>
+                            <code>.mobile-grid-2</code>
+                            <code>.mobile-grid-3</code>
+                            <code>.mobile-grid-4</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">列の指定</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-col-span-1</code>
+                            <code>.mobile-col-span-2</code>
+                            <code>.mobile-col-span-3</code>
+                            <code>.mobile-col-span-4</code>
+                            <code>.mobile-col-span-full</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">行の指定</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-row-span-2</code>
+                            <code>.mobile-row-span-3</code>
+                            <code>.mobile-row-span-4</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">並べ方</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-flex-row</code>
+                            <code>.mobile-flex-column</code>
+                            <code>.mobile-flex-wrap</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">幅</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-w-auto</code>
+                            <code>.mobile-w-25</code>
+                            <code>.mobile-w-50</code>
+                            <code>.mobile-w-75</code>
+                            <code>.mobile-w-100</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">高さ</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-h-auto</code>
+                            <code>.mobile-h-25</code>
+                            <code>.mobile-h-50</code>
+                            <code>.mobile-h-75</code>
+                            <code>.mobile-h-100</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">整列</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-x-start</code>
+                            <code>.mobile-x-center</code>
+                            <code>.mobile-x-end</code>
+                            <code>.mobile-y-start</code>
+                            <code>.mobile-y-center</code>
+                            <code>.mobile-y-end</code>
+                            <code>.mobile-xy-center</code>
+                        </div>
+                    </div>
+                    <div class="layout-stack gap-half">
+                        <h4 class="ui-note p-0">余白</h4>
+                        <div class="layout-cluster gap-half">
+                            <code>.mobile-gap-0</code>
+                            <code>.mobile-gap-half</code>
+                            <code>.mobile-gap-1</code>
+                            <code>.mobile-gap-2</code>
+                            <code>.mobile-m-0</code>
+                            <code>.mobile-p-0</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="ui-note"><code>.tablet-col-span-8</code> と <code>.mobile-col-span-4</code> は、各幅の <code>full</code> と同じく先頭から最終列までを使います。</p>
+        </section>
+
+        <section class="layout-section" aria-labelledby="variables">
+            <h2 class="ui-rule-title" id="variables">CSS 変数</h2>
+            <dl class="ui-reference">
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>--layout-min</code></dt>
+                    <dd>自動で折り返す幅の基準。<code>.grid-auto</code> の列の最小幅と <code>.layout-switcher</code> の子の基準幅に使います。既定は 16em です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>--layout-space</code></dt>
+                    <dd>余白の基準。<code>--frame-padding</code> に対して標準は 100%、タブレットは 75%、モバイルは 50% です。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>--layout-group-margin-block</code></dt>
+                    <dd><code>--layout-space</code> の 1.5 倍。<code>.layout-container</code> と <code>.layout-container-wide</code> の上下に使います。</dd>
+                </div>
+                <div class="layout-form-row">
+                    <dt class="layout-cluster gap-half"><code>--layout-gap</code></dt>
+                    <dd>項目間の余白。Grid と Flex では <code>--layout-space</code>、<code>.layout-section</code> では <code>--space-group</code> が既定です。</dd>
+                </div>
+            </dl>
         </section>
     </main>
 
-    <footer>
+    <footer class="max-w-wide">
         <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
     </footer>
 </body>

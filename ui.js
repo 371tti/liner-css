@@ -1,5 +1,4 @@
 const showCode = document.querySelector("#show-code");
-const square = document.querySelector("#square");
 const source = document.querySelector("#source");
 const desktop = matchMedia("(min-width: 48.01em)");
 const template = document.querySelector("#snippet");
@@ -24,7 +23,7 @@ function buildEditor(properties, model, preview, update) {
     let selection;
     function field(title, value, change, type = "text") {
         const label = document.createElement("label");
-        label.className = type === "checkbox" ? "ui-choice" : "ui-field";
+        label.className = type === "checkbox" ? "ui-choice" : type === "color" ? "ui-inline-group" : "ui-field";
         const input = document.createElement(type === "textarea" || type === "select" ? type : "input");
         if (type === "textarea") input.rows = 4;
         if (input instanceof HTMLInputElement) input.type = type;
@@ -34,7 +33,7 @@ function buildEditor(properties, model, preview, update) {
         } else {
             const caption = document.createElement("span");
             caption.textContent = title;
-            if (type !== "date" && type !== "select") input.placeholder = " ";
+            if (["text", "textarea", "number"].includes(type)) input.placeholder = " ";
             input.value = value;
             label.append(caption, input);
         }
@@ -144,6 +143,9 @@ function buildEditor(properties, model, preview, update) {
     });
 
     const control = model.querySelector("input, select, textarea, progress");
+    if (control?.type === "color") {
+        field("初期色", control.value, value => control.defaultValue = value, "color");
+    }
     if (control?.matches("[placeholder]")) {
         field("プレースホルダー", control.placeholder.trim(), value => {
             control.placeholder = value || " ";
@@ -152,6 +154,20 @@ function buildEditor(properties, model, preview, update) {
         const initial = field("初期値", control.defaultValue, value => control.defaultValue = value,
             control.matches("textarea") ? "textarea" : "text");
         if (control.hasAttribute("maxlength")) initial.maxLength = control.maxLength;
+    }
+    if (control?.matches("input:is([type=date], [type=time], [type=datetime-local], [type=month], [type=week])") &&
+        !control.closest("fieldset[data-range]")) {
+        const initial = field("初期値", control.defaultValue, value => control.defaultValue = value, control.type);
+        const bounds = {};
+        for (const [attribute, title] of [["min", "最小値"], ["max", "最大値"]]) {
+            bounds[attribute] = field(title, control[attribute], value => {
+                if (value) control[attribute] = value;
+                else control.removeAttribute(attribute);
+                initial[attribute] = value;
+                // Time limits may cross midnight. Calendar limits must stay ordered.
+                if (control.type !== "time") bounds[attribute === "min" ? "max" : "min"][attribute] = value;
+            }, control.type);
+        }
     }
     if (control?.matches("select")) {
         const space = control.firstChild.textContent;
@@ -170,12 +186,37 @@ function buildEditor(properties, model, preview, update) {
             model.querySelectorAll("input")[1].defaultChecked = on;
         });
     }
-    if (control?.matches("progress, [type=range]")) {
-        const output = model.querySelector("output, strong");
+    if (range) {
+        const inputs = range.querySelectorAll("input");
+        const amounts = Array.from(inputs, (slider, i) => {
+            const title = inputs.length === 1 ? "初期値" : slider.ariaLabel;
+            const amount = field(title, slider.value, value => slider.defaultValue = value, "number");
+            amount.min = slider.min || 0;
+            amount.max = slider.max || 100;
+            amount.step = slider.step || 1;
+            amount.required = true;
+            return amount;
+        });
+        if (control.step) {
+            const step = field("刻み幅", control.step, value => {
+                inputs.forEach((slider, i) => {
+                    slider.step = amounts[i].step = value;
+                    amounts[i].value = slider.defaultValue = slider.value;
+                });
+            }, "number");
+            step.required = true;
+            step.min = 1;
+            step.max = 100;
+        }
+        const output = range.querySelector("output");
+        if (output) toggle("数値を表示", true, show => output.hidden = !show);
+    }
+    if (control?.matches("progress")) {
+        const output = model.querySelector("strong");
         const amount = field("初期値（0〜100%）", control.value, value => {
             control.setAttribute("value", value);
             output.textContent = value + "%";
-            if (control.matches("progress")) control.textContent = output.textContent;
+            control.textContent = output.textContent;
         }, "number");
         amount.min = 0;
         amount.max = 100;
@@ -187,8 +228,14 @@ function buildEditor(properties, model, preview, update) {
             for (const input of model.querySelectorAll("input, select, textarea")) input.disabled = disabled;
         });
     }
-    const details = model.querySelector("details");
-    if (details) toggle("最初から開く", details.open, open => details.open = open);
+    const items = model.querySelectorAll(".ui-accordion > details");
+    if (items.length) {
+        const initial = field("最初に開く項目", "", value => {
+            items.forEach((item, i) => item.open = String(i) === value);
+        }, "select");
+        initial.add(new Option("すべて閉じる", ""));
+        items.forEach((item, i) => initial.add(new Option(`${i + 1} 件目`, i, item.open, item.open)));
+    }
     const chart = model.querySelector(".ui-sparkline");
     if (chart) toggle("グラフを表示", true, show => chart.toggleAttribute("hidden", !show));
 }
@@ -203,7 +250,7 @@ const examples = Array.from(document.querySelectorAll("[data-example]"), preview
     trigger.setAttribute("aria-label", name + "の表示と内容を編集");
     trigger.setAttribute("aria-controls", "source");
     trigger.setAttribute("aria-pressed", "false");
-    trigger.innerHTML = '<img class="ui-glyph" width="18" src="static/icons/code.svg" alt="">';
+    trigger.dataset.icon = "code";
     heading.append(trigger);
 
     const snippet = template.content.firstElementChild.cloneNode(true);
@@ -227,19 +274,18 @@ const examples = Array.from(document.querySelectorAll("[data-example]"), preview
             item.remove();
         }
         const component = sample.firstElementChild;
-        component.classList.toggle("ui-square", square.checked);
         for (const group of component.querySelectorAll(".ui-task-card > div")) {
             if (!group.childElementCount) group.remove();
-        }
-        if (component.matches(".ui-range") && !component.querySelector("output")) {
-            component.querySelector("input").removeAttribute("oninput");
         }
         if (component.matches(".ui-avatar-group")) {
             const names = Array.from(component.children, avatar => avatar.textContent.replace(/^\+(\d+)$/, "ほか$1名"));
             component.setAttribute("aria-label", names.join("、"));
         }
         const text = sample.innerHTML.trim().replaceAll(indent, "\n");
-        if (replacePreview) preview.replaceChildren(...sample.childNodes);
+        if (replacePreview) {
+            preview.replaceChildren(...sample.childNodes);
+            if (component.matches("fieldset[data-range]")) bindDateRange(component);
+        }
         button.disabled = !!properties.querySelector(":invalid");
         code.replaceChildren(...text.split(/(<\/?[\w-]+|"[^"]*")/g).map((part, i) => {
             if (i % 2 === 0) return part;
@@ -261,10 +307,6 @@ const examples = Array.from(document.querySelectorAll("[data-example]"), preview
     }
     restore();
     reset.addEventListener("click", restore);
-    square.addEventListener("change", () => {
-        preview.firstElementChild.classList.toggle("ui-square", square.checked);
-        render(false);
-    });
 
     const example = { row, trigger, snippet };
     function activate() {

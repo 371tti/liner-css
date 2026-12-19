@@ -1,9 +1,11 @@
 /* Layout tokens */
 :root {
     --layout-space: var(--frame-padding);
+    --layout-min: 16em;
     --layout-group-margin-block: calc(var(--layout-space) * 1.5);
 }
 
+/* The parent owns spacing between groups. */
 :where(
     .grid-1, .grid-2, .grid-3, .grid-4, .grid-auto, .grid-12,
     .layout-stack, .layout-cluster, .layout-split, .layout-switcher,
@@ -13,11 +15,6 @@
     display: grid;
     --layout-gap: var(--layout-space);
     gap: var(--layout-gap);
-    margin-block: var(--layout-group-margin-block);
-
-    :where(h2, h3, h4) + & {
-        margin-block-start: 0;
-    }
 }
 
 :where(.layout-container, .layout-container-wide) {
@@ -41,7 +38,7 @@
 }
 
 .grid-auto {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--layout-min)), 1fr));
 }
 
 .grid-12 {
@@ -76,35 +73,19 @@
 }
 
 /* Composed layouts */
-.layout-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: var(--frame-padding);
-    padding-block: var(--space-group);
+:where(.layout-section) {
+    --layout-gap: var(--space-group);
 }
 
 .layout-section {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-group);
+    gap: var(--layout-gap);
     margin-block-end: var(--space-section);
 }
 
 .layout-section > * {
     margin-block: 0;
-}
-
-@media (max-width: 48em) {
-    .layout-feature {
-        grid-template-columns: minmax(0, 1fr);
-        padding-block: var(--space-section) var(--space-group);
-    }
-
-    .layout-feature > img {
-        justify-self: center;
-        width: min(100%, 26rem);
-    }
 }
 
 .content,
@@ -136,8 +117,8 @@
     flex-wrap: wrap;
 }
 
-.layout-switcher > * {
-    flex: 1 1 16em;
+:where(.layout-switcher) > * {
+    flex: 1 1 var(--layout-min);
     min-width: 0;
 }
 
@@ -436,8 +417,8 @@
 
     :where(.tablet-grid-1, .tablet-grid-2, .tablet-grid-3, .tablet-grid-4,
            .tablet-flex-row, .tablet-flex-column) {
-        gap: var(--layout-gap, var(--layout-space));
-        margin-block: var(--layout-group-margin-block);
+        --layout-gap: var(--layout-space);
+        gap: var(--layout-gap);
     }
 
     .tablet-grid-1 {
@@ -591,8 +572,8 @@
 
     :where(.mobile-grid-1, .mobile-grid-2, .mobile-grid-3, .mobile-grid-4,
            .mobile-flex-row, .mobile-flex-column) {
-        gap: var(--layout-gap, var(--layout-space));
-        margin-block: var(--layout-group-margin-block);
+        --layout-gap: var(--layout-space);
+        gap: var(--layout-gap);
     }
 
     .mobile-grid-1 {

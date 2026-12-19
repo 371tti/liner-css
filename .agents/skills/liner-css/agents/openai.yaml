@@ -1,4 +1,4 @@
 interface:
   display_name: "Liner CSS"
-  short_description: "既存の設計規則に沿って、情報のまとまりと余白を整え、共通 CSS を簡潔に保ちます"
-  default_prompt: "$liner-css を使って、既存の配色と書体を保ちながら、情報の階層と余白を見直してください。"
+  short_description: "Liner CSS でサイトと Web UI を組み立て、配置、視認性、操作性を検証します"
+  default_prompt: "$liner-css を使って、目的に合う情報のまとまりと操作を設計し、既存のクラスで画面を組み、スマートフォンからデスクトップまで確認してください。"

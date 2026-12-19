@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -6,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HTML 要素 — Liner CSS</title>
-    <link rel="icon" href="static/liner.svg" />
+    <link rel="icon" href="static/icons/stack-2.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
 </head>
 
@@ -14,7 +13,7 @@
     <main>
         <hgroup>
             <h1>HTML 要素</h1>
-            <p>style.css だけを読み込んだ、標準の HTML 要素の表示例です。</p>
+            <p>標準の HTML 要素に <code>style.css</code> だけを適用しています。</p>
         </hgroup>
         <nav aria-label="このページの目次">
             <a href="#heading">見出し</a>
@@ -22,8 +21,11 @@
             <a href="#list">リスト</a>
             <a href="#table">表</a>
             <a href="#form">フォーム</a>
+            <a href="#date">日付と時刻</a>
+            <a href="#ranges">入力範囲</a>
+            <a href="#color">色</a>
+            <a href="#sliders">スライダー</a>
             <a href="#interactive">操作</a>
-            <a href="#media">メディア</a>
             <a href="#semantic">構造</a>
         </nav>
 
@@ -210,176 +212,187 @@
         <section id="form">
             <h2>フォーム</h2>
 
-            <form action="#" method="get">
-                <fieldset>
-                    <legend>Text Inputs</legend>
-
+            <form action="#form">
+                <fieldset id="date">
+                    <legend>日付と時刻</legend>
                     <p>
-                        <label for="text-input">Text</label>
-                        <input id="text-input" type="text"
-                               placeholder="Text input" />
+                        <label><span>日付</span><input type="date" name="date"></label>
                     </p>
-
                     <p>
-                        <label for="password-input">Password</label>
-                        <input id="password-input" type="password" />
+                        <label><span>日時</span><input type="datetime-local" name="datetime-local"></label>
                     </p>
-
                     <p>
-                        <label for="email-input">Email</label>
-                        <input id="email-input" type="email"
-                               placeholder="user@example.com" />
+                        <label><span>時刻</span><input type="time" name="time"></label>
                     </p>
-
                     <p>
-                        <label for="url-input">URL</label>
-                        <input id="url-input" type="url"
-                               placeholder="https://example.com" />
+                        <label><span>月</span><input type="month" name="month"></label>
                     </p>
-
                     <p>
-                        <label for="search-input">Search</label>
-                        <input id="search-input" type="search" />
+                        <label><span>週</span><input type="week" name="week"></label>
                     </p>
+                </fieldset>
 
+                <fieldset id="ranges">
+                    <legend>入力範囲の指定</legend>
                     <p>
-                        <label for="tel-input">Telephone</label>
-                        <input id="tel-input" type="tel" />
+                        <label><span>日付（2026年12月）</span>
+                            <input type="date" name="limited-date" min="2026-12-01" max="2026-12-31">
+                        </label>
                     </p>
-
                     <p>
-                        <label for="number-input">Number</label>
-                        <input id="number-input" type="number"
-                               value="42" />
-                    </p>
-
-                    <p>
-                        <label for="disabled-input">Disabled</label>
-                        <input id="disabled-input" type="text"
-                               value="Disabled" disabled />
-                    </p>
-
-                    <p>
-                        <label for="readonly-input">Readonly</label>
-                        <input id="readonly-input" type="text"
-                               value="Readonly" readonly />
+                        <label><span>時刻（9:00〜18:00、15分刻み）</span>
+                            <input type="time" name="limited-time" min="09:00" max="18:00" step="900">
+                        </label>
                     </p>
                 </fieldset>
 
                 <fieldset>
-                    <legend>Selection</legend>
+                    <legend>テキスト入力</legend>
+                    <p>
+                        <label><span>表示名</span><input id="text-input" type="text" placeholder="山田 花子"></label>
+                    </p>
+                    <p>
+                        <label><span>パスワード</span><input type="password" autocomplete="new-password" placeholder=" "></label>
+                    </p>
+                    <p>
+                        <label><span>メールアドレス</span><input type="email" placeholder="name@example.com"></label>
+                    </p>
+                    <p>
+                        <label><span>URL</span><input type="url" placeholder="https://example.com"></label>
+                    </p>
+                    <p>
+                        <label><span>電話番号</span><input type="tel" placeholder=" "></label>
+                    </p>
+                    <p>
+                        <label><span>数量</span><input type="number" value="42" min="0" placeholder=" "></label>
+                    </p>
+                    <p>
+                        <label><span>無効</span><input type="text" value="編集不可" disabled></label>
+                    </p>
+                    <p>
+                        <label><span>読み取り専用</span><input type="text" value="Liner CSS" readonly></label>
+                    </p>
+                    <p>
+                        <label><span>メモ</span><textarea id="textarea" rows="3" placeholder="内容を入力"></textarea></label>
+                    </p>
+                    <p>
+                        <label for="search-input">検索</label>
+                        <input id="search-input" type="search" placeholder="キーワードを入力">
+                    </p>
+                </fieldset>
 
+                <fieldset>
+                    <legend>選択</legend>
+                    <p>
+                        <label><input type="checkbox" checked> メール通知</label>
+                        <label><input type="checkbox"> プッシュ通知</label>
+                    </p>
+                    <p>
+                        <label><input type="radio" name="frequency" value="daily" checked> 毎日</label>
+                        <label><input type="radio" name="frequency" value="weekly"> 毎週</label>
+                    </p>
                     <p>
                         <label>
-                            <input type="checkbox" checked />
-                            Checkbox checked
+                            <span>地域</span>
+                            <select id="select-input">
+                                <optgroup label="関東">
+                                    <option>東京</option>
+                                    <option>神奈川</option>
+                                </optgroup>
+                                <optgroup label="関西">
+                                    <option>大阪</option>
+                                    <option>京都</option>
+                                </optgroup>
+                            </select>
                         </label>
                     </p>
-
                     <p>
                         <label>
-                            <input type="checkbox" />
-                            Checkbox unchecked
+                            <span>言語を入力または選択</span>
+                            <input list="suggestions" placeholder=" ">
                         </label>
-                    </p>
-
-                    <p>
-                        <label>
-                            <input type="radio" name="radio" checked />
-                            Radio A
-                        </label>
-                        <label>
-                            <input type="radio" name="radio" />
-                            Radio B
-                        </label>
-                    </p>
-
-                    <p>
-                        <label for="select-input">Select</label>
-                        <select id="select-input">
-                            <optgroup label="Group A">
-                                <option>Option 1</option>
-                                <option>Option 2</option>
-                            </optgroup>
-                            <optgroup label="Group B">
-                                <option>Option 3</option>
-                            </optgroup>
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="multi-select">Multiple Select</label>
-                        <select id="multi-select" multiple size="4">
-                            <option selected>Alpha</option>
-                            <option>Beta</option>
-                            <option selected>Gamma</option>
-                            <option>Delta</option>
-                            <option>Epsilon</option>
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="datalist-input">Datalist</label>
-                        <input id="datalist-input" list="suggestions" />
                         <datalist id="suggestions">
                             <option value="Rust"></option>
                             <option value="JavaScript"></option>
                             <option value="Python"></option>
                         </datalist>
                     </p>
-                </fieldset>
-
-                <fieldset>
-                    <legend>Date and Other Inputs</legend>
-
-                    <p><input type="date" aria-label="Date" /></p>
-                    <p><input type="datetime-local" aria-label="Date and time" /></p>
-                    <p><input type="time" aria-label="Time" /></p>
-                    <p><input type="month" aria-label="Month" /></p>
-                    <p><input type="week" aria-label="Week" /></p>
-                    <p><input type="color" aria-label="Color" /></p>
-                    <p><input type="range" aria-label="Range" /></p>
-                    <p><input type="file" aria-label="File" /></p>
-
                     <p>
-                        <label for="textarea">Textarea</label>
-                        <textarea id="textarea" rows="4"
-                                  placeholder="Write something..."></textarea>
+                        <label for="multi-select">曜日（複数選択）</label>
+                        <select id="multi-select" multiple size="4">
+                            <option selected>月曜日</option>
+                            <option>火曜日</option>
+                            <option selected>水曜日</option>
+                            <option>木曜日</option>
+                            <option>金曜日</option>
+                        </select>
                     </p>
                 </fieldset>
 
-                <fieldset>
-                    <legend>Buttons</legend>
-
-                    <button type="button">Button</button>
-                    <button type="button" disabled>Disabled</button>
-                    <button type="submit">Submit</button>
-                    <button type="reset">Reset</button>
-                    <input type="button" value="Input Button" />
-                    <input type="submit" value="Input Submit" />
-                    <input type="reset" value="Input Reset" />
+                <fieldset id="sliders">
+                    <legend>スライダー</legend>
+                    <p>
+                        <label for="range">音量（連続）</label>
+                        <input id="range" type="range" step="any" value="65">
+                    </p>
+                    <p>
+                        <label for="contrast">コントラスト（10 刻み）</label>
+                        <input id="contrast" type="range" min="0" max="100" step="10" value="40">
+                    </p>
+                    <p>
+                        <label for="opacity">不透明度（目盛り付き）</label>
+                        <input id="opacity" type="range" value="75" list="opacity-levels">
+                        <datalist id="opacity-levels">
+                            <option value="0" label="0%"></option>
+                            <option value="25" label="25%"></option>
+                            <option value="50" label="50%"></option>
+                            <option value="75" label="75%"></option>
+                            <option value="100" label="100%"></option>
+                        </datalist>
+                    </p>
+                    <p>
+                        <label for="locked">明るさ（無効）</label>
+                        <input id="locked" type="range" step="20" value="60" disabled>
+                    </p>
                 </fieldset>
 
                 <fieldset>
-                    <legend>Indicators</legend>
-
+                    <legend>その他の入力</legend>
                     <p>
-                        <label for="progress">Progress</label>
-                        <progress id="progress" value="65" max="100">
-                            65%
-                        </progress>
+                        <label for="color">色</label>
+                        <input id="color" type="color" value="#8c99bc">
                     </p>
-
                     <p>
-                        <label for="meter">Meter</label>
-                        <meter id="meter" min="0" max="100"
-                               value="70" low="25" high="80"
-                               optimum="90">70%</meter>
+                        <label for="file">ファイル</label>
+                        <input id="file" type="file">
                     </p>
+                </fieldset>
 
+                <fieldset>
+                    <legend>ボタン</legend>
+                    <button type="submit">保存</button>
+                    <button type="button">プレビュー</button>
+                    <button type="reset">リセット</button>
+                    <button type="button" disabled>無効</button>
+                </fieldset>
+                <fieldset>
+                    <legend>input のボタン</legend>
+                    <input type="submit" value="送信">
+                    <input type="button" value="確認">
+                    <input type="reset" value="リセット">
+                </fieldset>
+
+                <fieldset>
+                    <legend>進捗と計測</legend>
                     <p>
-                        Output: <output>42</output>
+                        <label for="progress">進捗</label>
+                        <progress id="progress" value="65" max="100">65%</progress>
                     </p>
+                    <p>
+                        <label for="meter">使用量</label>
+                        <meter id="meter" min="0" max="100" value="70" low="25" high="80" optimum="90">70%</meter>
+                    </p>
+                    <p>計算結果　<output>42</output></p>
                 </fieldset>
             </form>
         </section>
@@ -388,71 +401,21 @@
             <h2>操作</h2>
 
             <details>
-                <summary>Details Summary</summary>
-                <p>Hidden content revealed on click.</p>
+                <summary>対応しているファイル形式</summary>
+                <p>PNG、JPEG、WebP 形式の画像をアップロードできます。</p>
             </details>
 
             <details open>
-                <summary>Opened Details</summary>
-                <p>This content is initially visible.</p>
+                <summary>画像のサイズと容量</summary>
+                <p>推奨サイズは 1200 × 630 px です。ファイルは 1 枚につき 5 MB まで選択できます。</p>
             </details>
 
-            <dialog open>
-                Dialog content
-                <button type="button">Action</button>
+            <button type="button" commandfor="example-dialog" command="show-modal">ダイアログを開く</button>
+            <dialog id="example-dialog" aria-labelledby="dialog-title">
+                <strong id="dialog-title">確認</strong>
+                <p>これは標準のダイアログです。</p>
+                <form method="dialog"><button type="submit">閉じる</button></form>
             </dialog>
-        </section>
-
-        <section id="media">
-            <h2>メディア</h2>
-
-            <figure>
-                <img
-                    src="static/layers.svg"
-                    alt="Liner CSS の3層構造"
-                    width="320"
-                    height="180"
-                />
-                <figcaption>基本スタイル、レイアウト、UI 部品の重なり</figcaption>
-            </figure>
-
-            <picture>
-                <source
-                    media="(min-width: 800px)"
-                    srcset="static/layers.svg"
-                />
-                <img
-                    src="static/liner.svg" width="240"
-                    alt="Liner CSS"
-                />
-            </picture>
-
-            <p>
-                <audio controls></audio>
-            </p>
-
-            <p>
-                <video controls width="320" height="180"></video>
-            </p>
-
-            <canvas width="320" height="120">
-                Canvas fallback text
-            </canvas>
-
-            <svg width="120" height="120" viewBox="0 0 120 120"
-                 xmlns="http://www.w3.org/2000/svg"
-                 role="img" aria-label="Sample circle">
-                <circle cx="60" cy="60" r="45"
-                        fill="none" stroke="currentColor"
-                        stroke-width="4" />
-            </svg>
-
-            <iframe
-                title="Embedded example"
-                srcdoc="<p>Iframe content</p>"
-                width="320"
-                height="120">
-            </iframe>
         </section>
 
         <section id="semantic">

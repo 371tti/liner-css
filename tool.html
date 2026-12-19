@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Liner CSS の斜線パッチを調整して HTML を生成できるツール集。" />
     <title>ツール集 — Liner CSS</title>
-    <link rel="icon" href="static/liner.svg" />
+    <link rel="icon" href="static/icons/stack-2.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
     <link rel="stylesheet" href="css/optimized/layout.css" />
     <link rel="stylesheet" href="css/optimized/ui.css" />
@@ -27,8 +27,8 @@
                 <div class="ui-fill-preview">
                     <div id="preview" class="ui-fill ui-hatch" role="img" aria-label="斜線のプレビュー"></div>
                 </div>
-                <form id="hatch" class="layout-stack m-0 gap-1">
-                    <div class="grid-2 mobile-grid-2 m-0">
+                <form id="hatch" class="layout-stack gap-1">
+                    <div class="grid-2 mobile-grid-2">
                         <label class="ui-field ui-color-field">線の色
                             <select name="ink">
                                 <option selected>blue-1</option>
@@ -43,7 +43,7 @@
                             </select>
                         </label>
                     </div>
-                    <div class="layout-stack m-0 gap-half">
+                    <div class="layout-stack gap-half">
                         <div class="ui-range">
                             <label for="opacity">不透明度</label>
                             <input type="range" id="opacity" name="opacity" min="0" max="100" data-unit="%" />
@@ -65,7 +65,7 @@
                             <output for="gap"></output>
                         </div>
                     </div>
-                    <div class="grid-2 mobile-grid-2 m-0">
+                    <div class="grid-2 mobile-grid-2">
                         <label class="ui-field">背景の移動
                             <select name="motion">
                                 <option value="">停止</option>

@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Liner CSSのstyle.cssだけで整えた、素朴な記事ページのサンプルです。" />
+    <meta name="description" content="Liner CSS を style、layout、ui に分けている理由と、情報のまとまりや視認性、操作のしやすさについての考え方を紹介します。" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#121212" />
-    <title>記事サンプル — Liner CSS</title>
+    <title>Liner CSS の設計と考え方</title>
+    <link rel="icon" href="static/icons/stack-2.svg" />
     <link rel="stylesheet" href="css/optimized/style.css" />
 </head>
 
@@ -15,40 +16,31 @@
     <main>
         <article>
             <hgroup>
-                <h1>小さな CSS ライブラリを育てる</h1>
-                <p><time datetime="2026-10-17">2026年10月17日</time> · CSS / デザイン</p>
+                <h1>Liner CSS の設計と考え方</h1>
+                <p><time datetime="2026-12-19">2026年12月19日</time> · 371tti</p>
             </hgroup>
 
-            <p>
-                <abbr title="Cascading Style Sheets">CSS</abbr>でページを整えるときは、まず見出しや段落、リンクなどの
-                <abbr title="HyperText Markup Language">HTML</abbr>要素そのものに基本のスタイルを用意しておくと、
-                特別なクラスを増やさずに記事を組み立てられます。
-            </p>
+            <p>Liner CSS は三つのモジュールに分けてあり、ページに必要なものだけを読み込みます。</p>
 
-            <h2>文章の構造をそのまま使う</h2>
-            <p>
-                記事のタイトルには見出しを、本文には段落を使います。話題が変わる場所には小見出しを置き、
-                関連する内容はリストにまとめます。内容に合った要素を選ぶだけで、読みやすい骨組みになります。
-            </p>
+            <p>この記事で使っているのは <code>style.css</code> だけです。見出しや本文、それから<a href="component.html#form">入力欄やボタン</a>など、HTML の標準要素の見た目はここで決めています。</p>
 
-            <blockquote>
-                よい基本スタイルは、書き手が内容に集中できるように、HTMLの意味を見た目へつなげます。
-            </blockquote>
+            <p>段組みや余白を調整するときは <code>layout.css</code> を、スイッチや通知を使うときは <code>ui.css</code> を加えます。まぁ、<a href="ui.html#selection">スイッチ</a>でいえば、どこに置くかは layout、つまみがどう動くかは ui の担当です。</p>
 
-            <h2>ページごとのCSSを足さずに仕上げる</h2>
-            <p>
-                このページが読み込んでいるのは <code>style.css</code> だけです。
-                レイアウト専用クラスやUI部品用クラスを使わず、HTMLの基本要素だけで記事の形を作っています。
-            </p>
+            <h2>情報のまとまりと視認性</h2>
 
-            <ol>
-                <li>見出しで内容を区切る</li>
-                <li>段落で本文を書く</li>
-                <li>必要に応じて引用やリストを使う</li>
-            </ol>
+            <p>近くにあるものは、ひとまとまりに見えます。ですから、項目名と説明は近づけて、次の項目までは少し広く<a href="layout.html#spacing">間を空けます</a>。</p>
+
+            <p>そして、項目名の左端をそろえ、説明よりも少し明るくします。こうすると、探している項目が見つかるまで、名前だけを目で追っていけます。</p>
+
+            <h2>操作のしやすさ</h2>
+
+            <p><a href="ui.html#colors">カラーピッカー</a>の「OK」ボタンの上は、注意書きのために二行ぶん空けてあります。色を微調整している最中に注意書きが出ても、指の下のスライダーがずれないようにするためです。</p>
+
+            <h2>参考にしたもの</h2>
+
+            <p>Liner CSS を作るにあたって、<a href="https://lawsofux.com/">Laws of UX</a> と <a href="https://m3.material.io/">Material Design 3</a> を参考にしました。UI デザインに興味のある方には、どちらもおすすめです。</p>
 
             <footer>
-                <address>by 371tti</address>
                 <p><a href="index.html">Liner CSS のトップへ戻る</a></p>
             </footer>
         </article>

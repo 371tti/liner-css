@@ -1,8 +1,12 @@
 # Third-party notices
 
+## UDEV Gothic HSLG
+
+The Regular and Bold fonts in `static/fonts/` are from [UDEV Gothic v2.1.0](https://github.com/yuru7/udev-gothic/tree/v2.1.0). See the [SIL Open Font License 1.1](static/fonts/LICENSE).
+
 ## Tabler Icons
 
-SVG icons in `static/icons/`, including `static/icons/unused/`, are based on Tabler Icons. Some filenames or SVG details may have been adapted for this project.
+All icons in `static/icons/` come from the [Tabler Icons outline set](https://github.com/tabler/tabler-icons/tree/main/icons/outline). The original paths are unchanged. Background images and the favicon use fixed stroke colors.
 
 - Project: [Tabler Icons](https://tabler.io/icons)
 - Source repository: [tabler/tabler-icons](https://github.com/tabler/tabler-icons)
