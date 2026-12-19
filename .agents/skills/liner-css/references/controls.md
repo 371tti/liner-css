@@ -44,6 +44,8 @@
 ## 値の選択と進捗
 
 - 日付・日時・時刻・月・週・色は標準の `input` で始める。範囲指定は `min`、`max`、`step`。時刻の `step="900"` は 15 分。拡張が必要なページだけ `<script src="liner-css/date-picker.js" defer></script>` や `<script src="liner-css/color-picker.js" defer></script>` を一度読み込む。どちらも style で動く。
+- カレンダー上のホイールは上で前月、下で翌月を表示する。月一覧では年単位で移動し、年一覧では通常の縦スクロールになる。表示の移動だけでは日付を変更しない。
+- 時刻・日時の時計盤はドラッグ、矢印キー、ホイールで調整する。時・分・秒の各数字でも上下キーやホイールを使える。上で進み、下で戻る。選択できない値は飛ばす。
 - 期間は同じ型の開始・終了の 2 欄を `<fieldset data-range>` に入れる。[date-picker.js](../assets/liner-css/date-picker.js) が初期化時に範囲を連動させる。後から生成する組は挿入時に一度 `bindDateRange(fieldset)` を呼ぶ。日付の範囲と数値スライダーは別の入力。
 - 色は [カラーピッカー](../assets/liner-css/color-picker.js) で形式別のスライダーと数値を使える。`input[type=color]` から得る値は通常 sRGB。色域外の元の形式と値はブラウザの履歴に残る。送信する値と混同しない。
 - 数値を調整するなら `input[type=range]`。連続は `step="any"`、離散は刻みを数値指定。入力の直後の `datalist` を `list` で関連付けると候補を出せる。細い・太いバーは親の `ui-range` に `ui-range--thin` / `ui-range--thick`。中央起点は `ui-range--centered`。区間の 2 ノブは 同じ最小値・最大値・刻みの入力を `ui-range ui-range--interval` の直下に置き、それぞれに名前を付ける。ノブは交差できるため、必要な上下限の順は受信側で扱う。
@@ -65,6 +67,10 @@
 | 同じデータの内訳 | `ui-panel layout-stack` の直下で `<hr class="ui-divider" aria-hidden="true">`。内側の余白と gap を使い、線に同じ余白を重ねない |
 
 ## 動きと背景
+
+両端が丸いボタンは押している間だけ角の半径が `.875rem` になる。押下は共通時間の半分、復帰は通常の時間。標準のボタンやボタン風リンクには CSS が適用されるので、JS で押下状態を足さない。
+
+ボタン類は `-webkit-tap-highlight-color: transparent` でブラウザー標準のタップ色だけを消す。既存の `:hover`、`:active`、`:focus-visible` は維持する。
 
 - ページやポップアップの出現・消滅は基本 CSS の `--transition-duration` と `--transition-function` を共有。出現は scale 0.95 → 1 と opacity 0 → 1、消滅は逆。背面は透明度だけを変える。基本 CSS が処理する動きに二重のアニメーションを足さない。ドラッグ中のつまみと針は直接追従させる。
 - 準備中の背景 は `ui-dot-wave`、`ui-gradient-sweep`、`ui-hatch ui-hatch--animated` のいずれか。水平なドット波、左から右へのグラデーション、移動する斜線。斜線は標準で 45°、線と間隔が各 10px。調整する場合はページ専用 CSS で `--ui-hatch-angle`、`--ui-hatch-width`、`--ui-hatch-gap` を対象に指定する。

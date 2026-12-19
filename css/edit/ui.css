@@ -351,6 +351,7 @@ hr.ui-divider {
 }
 
 a:is(.ui-button-primary, .ui-button-secondary, .ui-button-quiet, .ui-button-danger):where(:not([hidden])) {
+    -webkit-tap-highlight-color: transparent;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -358,7 +359,7 @@ a:is(.ui-button-primary, .ui-button-secondary, .ui-button-quiet, .ui-button-dang
     min-height: 2.625rem;
     padding: .5rem 1.125rem;
     border: var(--border-width) solid transparent;
-    border-radius: 99rem;
+    border-radius: var(--button-radius);
     font-size: .875rem;
     font-weight: 600;
     line-height: 1.4;
@@ -954,11 +955,12 @@ a.ui-avatar {
 .ui-toast > span { padding-block: .5rem; }
 
 .ui-toast > :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
     grid-column: 3;
     margin-inline-end: -.5rem;
     padding: .625rem .5rem;
     border: 0;
-    border-radius: 99rem;
+    border-radius: var(--button-radius);
     background: transparent;
     color: var(--color-accent-2);
     text-decoration: none;

@@ -29,6 +29,7 @@
         overlay var(--transition) allow-discrete;
     --radius-r: 0em;
     --radius-r-small: 0.2em;
+    --button-radius: 1.5rem;
     --frame-inset: 0.2em;
     --ui-range-height: .75rem;
     --ui-field-line: color-mix(in srgb, var(--color-text-0) 70%, transparent);
@@ -322,9 +323,11 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :where(a, button) {
+    :where(a, button, input:is([type=button], [type=submit], [type=reset], [type=color])),
+    input::file-selector-button {
         transition: color var(--transition), background-color var(--transition),
-            border-color var(--transition), text-decoration-color var(--transition);
+            border-color var(--transition), text-decoration-color var(--transition),
+            border-radius var(--button-shape-transition, var(--transition));
     }
 }
 
@@ -639,6 +642,10 @@ input:disabled {
     &::-webkit-calendar-picker-indicator { cursor: inherit; }
 }
 
+:where(button, input:is([type=button], [type=submit], [type=reset], [type=color], [type=file])) {
+    -webkit-tap-highlight-color: transparent;
+}
+
 :where(button, input[type=button], input[type=submit], input[type=reset]):where(:not([hidden])),
 input::file-selector-button {
     display: inline-flex;
@@ -648,10 +655,15 @@ input::file-selector-button {
     min-height: 2.625rem;
     padding: .5rem 1.125rem;
     border: var(--border-width) solid transparent;
-    border-radius: 99rem;
+    border-radius: var(--button-radius);
     background: var(--color-bg-2);
     color: var(--color-accent-2);
     font: 600 .875rem/1.4 var(--font-family);
+}
+
+:where(button:enabled, input:enabled, a[href]):active:not([aria-disabled=true]) {
+    --button-radius: .875rem;
+    --button-shape-transition: calc(var(--transition-duration) * .5) var(--transition-function);
 }
 
 :where(button, input):where([type=submit]) {
@@ -715,7 +727,7 @@ input[type=color] {
     height: 3rem;
     padding: .5rem 2.625rem .5rem .5rem;
     border: 0;
-    border-radius: 99rem;
+    border-radius: var(--button-radius);
     background: var(--color-bg-2) url("../../static/icons/palette.svg") right .75rem center / 1.25rem no-repeat;
     &::-webkit-color-swatch-wrapper { padding: 0; }
     &::-webkit-color-swatch { border: 0; border-radius: 99rem; }
@@ -1537,7 +1549,6 @@ dialog {
         width: 100%;
         height: 90%;
         aspect-ratio: auto;
-        border-radius: 99rem;
     }
 
     small { opacity: .8; }

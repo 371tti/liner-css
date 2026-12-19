@@ -1,15 +1,1 @@
-function copyOnClick(button, label, getText) {
-    const original = label.textContent;
-    let timer;
-    button.addEventListener("click", async () => {
-        const text = getText();
-        try {
-            await navigator.clipboard.writeText(text);
-            label.textContent = "コピー済み";
-            clearTimeout(timer);
-            timer = setTimeout(() => label.textContent = original, 1600);
-        } catch {
-            window.prompt("コピーしてください", text);
-        }
-    });
-}
+function copyOnClick(i,t,o){const c=t.textContent;let n;i.addEventListener("click",async()=>{const e=o();try{await navigator.clipboard.writeText(e),t.textContent="コピー済み",clearTimeout(n),n=setTimeout(()=>t.textContent=c,1600)}catch{window.prompt("コピーしてください",e)}})}

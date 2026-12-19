@@ -8,7 +8,7 @@
 
 既存のクラスで足りない部分は、利用先でページ専用の CSS に分けます。例えば `css/loans.css` は貸出一覧だけで共通 CSS の後に読み込みます。スキルの同封物と Liner CSS 本体はそのまま使います。
 
-本体の保守時は、配布ファイルやスキルの更新後にリポジトリのルートで `python3 scripts/package_skill.py` を実行します。同封物と ZIP が同時に更新されます。
+本体の変更は[配布版のビルド](#css-と-javascript-の編集と最適化)でスキルにも反映されます。スキルの説明だけを変更した場合は `python3 scripts/package_skill.py` で同封物と ZIP を更新できます。
 
 ## レイアウト
 
@@ -71,11 +71,13 @@ OK で確定すると、選択した形式と補正前の各成分をブラウ�
 | `month` | 年を切り替えて 12 か月から選択 | `2026-12` |
 | `week` | 月曜から日曜までの 1 行を選択（ISO 週） | `2026-W51` |
 
+カレンダーの上でホイールを上に回すと前月、下に回すと翌月を表示します。月の一覧では前年と翌年に移動します。表示を切り替えても選択した日付は変わりません。
+
 カレンダー上部の年を押すと、年の一覧をスクロールできます。`min`・`max` の指定がなければ 0001〜9999 年が対象です。矢印キーで移動し、Home・End で先頭・末尾に移動できます。「年を入力」を押すと、選択中の値の年 4 桁だけを打ち替えられます。月は上部の月を押して一覧から選べます。
 
 「数字入力」では `20281209` を `2028-12-09`、`0930` を `09:30` と表示します。任意の項目は数字入力欄を空にして確定するとクリアできます。
 
-時計盤はタップ、ドラッグ、矢印キーで操作できます。時刻の数字を押すと修正する単位を選べます。OK で確定し、Esc で変更を破棄します。
+時計盤はタップ、ドラッグ、矢印キーで操作できます。時・分・秒の数字を押すと調整する単位が切り替わります。時計盤や各数字の上でホイールを上に回すと針が進み、下に回すと戻ります。Tab で数字に移動して上下キーでも調整できます。OK で確定し、Esc で変更を破棄します。
 
 入力欄の `min`、`max`、`step` を使い、値が変わったときに `input` と `change` イベントを発行します。スクリプトを読み込まない場合はブラウザー標準の入力欄を使います。
 
@@ -204,37 +206,29 @@ HTML 標準の `<input type="range">` は数値を 1 つ選ぶスライダーで
 <div class="ui-hatch ui-hatch--animated">…</div>
 ```
 
-## CSS の編集と最適化
+## CSS と JavaScript の編集と最適化
 
-- 編集用のCSSは `css/edit/` にあります。通常の変更はここで行います。
-- `css/optimized/` には Lightning CSS で最小化したファイルを置きます。HTML はこちらを読み込みます。
+| 編集するファイル | ビルド後の配布先 |
+| --- | --- |
+| `css/edit/*.css` | `css/optimized/` と単体配布用の `style.css` |
+| `js/edit/*.js` | ルートの同名の JS ファイル |
+| `.agents/skills/liner-css/` のガイド | `liner-css-skill.zip` |
 
-初回のみ、Cargo から Lightning CSS CLI をインストールします。`cli` feature を有効にすると `lightningcss` コマンドが使えます。
+初回は Python 3 と、以下の CLI を使えるようにします。
 
 ```sh
 cargo install lightningcss --version 1.0.0-alpha.72 --features cli --locked
+npm install --global esbuild@0.25.12
 ```
 
-編集後はプロジェクトのルートで次のコマンドを実行し、最適化済みファイルを更新します。
+編集後はリポジトリのルートで次のコマンドを実行します。
 
 ```sh
-lightningcss --minify css/edit/style.css --output-file css/optimized/style.css
-lightningcss --minify css/edit/layout.css --output-file css/optimized/layout.css
-lightningcss --minify css/edit/ui.css --output-file css/optimized/ui.css
+python3 scripts/build.py
 ```
 
-ルートの `style.css` は、同じ階層の `static/` を参照する単体配布用です。基本スタイルを更新したら、最適化後に次のコマンドで同期します。
-
-```powershell
-(Get-Content -Raw css/optimized/style.css).Replace('../../static/', 'static/') | Set-Content -Encoding utf8 -NoNewline style.css
-```
+Lightning CSS で共通 CSS を圧縮し、単体配布用の `style.css` は同じ階層の `static/` を参照するようにします。JavaScript は esbuild でファイルごとに圧縮します。ピッカーはそれぞれ単独で読み込めます。最後にスキル内の配布物と ZIP を更新します。
 
 ### GitHub Pages
 
 GitHub Pages のプロジェクトサイトはリポジトリ名のパス配下で配信されるため、アセット参照にはドメイン直下の `/static/...` を使わず、各ファイルからの相対パスを使います。CSS内の `../../static/...` とHTML内の相対パスを保つことで、プロジェクト名が変わってもアイコンやフォントを読み込めます。
-
-### 最適化オプション
-
-- `--minify` はCSSを圧縮し、値の短縮や隣接ルールの統合などを行います。
-- `--targets "<Browserslist query>"` を付けると、指定した対応ブラウザーに合わせて構文変換やベンダープレフィックスを調整できます。
-- `--bundle` は CSS の `@import` をまとめるオプションです。このプロジェクトでは必要な CSS を個別に読み込むため使いません。
